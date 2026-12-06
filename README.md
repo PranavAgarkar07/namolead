@@ -16,6 +16,26 @@ Instagram-follow soft gate + email magic-link verification, staff analytics at
 
 Editor UI: http://127.0.0.1:8000/admin/  ·  Dashboard: /analytics/
 
+## Deploy on Render (Blueprint)
+
+`render.yaml` defines the Docker web service, a Postgres 16 database, and a
+1 GB persistent media disk mounted at `/app/media`. The service auto-deploys
+from `main` after CI passes.
+
+1. Push `render.yaml` to GitHub.
+2. In Render: **New → Blueprint**, select this repo, and apply.
+3. When prompted, enter `EMAIL_HOST_USER` / `EMAIL_HOST_PASSWORD` (Brevo SMTP).
+4. After the first deploy, open the service **Shell** and run
+   `python manage.py createsuperuser` (Wagtail admin: `/admin/`).
+5. To use `namolead.in`, add it as a custom domain in Render, then set
+   `WAGTAILADMIN_BASE_URL=https://namolead.in` in the dashboard.
+
+Checked-in plans: web `0.5c-512mb` ($7/mo), Postgres `0.1c-256mb` ($6/mo),
+1 GB disk ($0.25/mo). Free plans sleep, lose uploaded media on restart, and
+block outbound SMTP, so they are not suitable for production. To move existing
+content, restore a Postgres dump into the Render database and copy `media/`
+to the disk (see Render's disk/SCP docs).
+
 ## Deploy (EC2 free tier or Railway)
 
     docker compose up -d --build

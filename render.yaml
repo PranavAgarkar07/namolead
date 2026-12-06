@@ -1,0 +1,66 @@
+# Render Blueprint for NamoLead
+# Create from Render Dashboard -> New -> Blueprint -> select this repo.
+# Docs: https://render.com/docs/blueprint-spec
+
+databases:
+  - name: namolead-db
+    databaseName: namolead
+    user: namolead
+    # $6/mo, 256 MB RAM, 15 GB disk. The free plan expires after 30 days.
+    plan: 0.1c-256mb
+    region: singapore
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: namolead
+    runtime: docker
+    # $7/mo. Paid compute is required for persistent disks and outbound SMTP.
+    plan: 0.5c-512mb
+    region: singapore
+    healthCheckPath: /health/
+    # Deploy only after the GitHub Actions CI checks pass.
+    autoDeployTrigger: checksPass
+    preDeployCommand: python manage.py migrate --noinput
+    disk:
+      name: media
+      mountPath: /app/media
+      sizeGB: 1
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: namolead-db
+          property: connectionString
+      - key: IP_HASH_SALT
+        generateValue: true
+      # 512 MB instance: keep a single Gunicorn worker.
+      - key: WEB_CONCURRENCY
+        value: "1"
+      # RENDER_EXTERNAL_HOSTNAME is appended automatically in settings.py.
+      # Add your custom domain(s) here once DNS points at Render.
+      - key: ALLOWED_HOSTS
+        value: namolead.in,www.namolead.in
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://namolead.in,https://www.namolead.in
+      # Transactional email via the Brevo SMTP relay. Render blocks SMTP on
+      # Free web services; the paid plan above allows port 587.
+      - key: EMAIL_BACKEND
+        value: django.core.mail.backends.smtp.EmailBackend
+      - key: DEFAULT_FROM_EMAIL
+        value: NamoLead <no-reply@namolead.in>
+      - key: EMAIL_HOST
+        value: smtp-relay.brevo.com
+      - key: EMAIL_PORT
+        value: "587"
+      - key: EMAIL_USE_TLS
+        value: "True"
+      - key: EMAIL_HOST_USER
+        sync: false
+      - key: EMAIL_HOST_PASSWORD
+        sync: false
+# After the custom domain is live, set WAGTAILADMIN_BASE_URL=https://namolead.in
+# in the Render dashboard so Wagtail admin links use the public domain.
