@@ -16,11 +16,82 @@ Instagram-follow soft gate + email magic-link verification, staff analytics at
 
 Editor UI: http://127.0.0.1:8000/admin/  ·  Dashboard: /analytics/
 
-## Deploy on Render (Blueprint)
+## Deploy on PythonAnywhere (free, no card)
+
+PythonAnywhere's free tier is the no-card path. It runs this app on **SQLite**
+because free accounts created after January 2026 no longer include MySQL or
+Postgres. Free-tier limits: **100 CPU seconds/day**, **512 MiB disk**, **one web
+worker**, and unused web apps expire after **one month of inactivity**. That is
+enough for a demo or a small low-traffic site; it is not production capacity.
+
+1. Create a free account at <https://www.pythonanywhere.com/>, then open a
+   **Bash console** and clone the repo:
+
+       git clone https://github.com/PranavAgarkar07/namolead.git
+       cd namolead
+       python3.13 -m venv ~/.virtualenvs/namolead
+       source ~/.virtualenvs/namolead/bin/activate
+       pip install -r requirements.txt
+
+2. Create `.env` from the template and fill it in (replace `USERNAME`):
+
+       cp deploy/pythonanywhere.env.example .env
+       python -c "import secrets; print(secrets.token_urlsafe(50))"   # run twice
+
+   At minimum set `DJANGO_SECRET_KEY`, `IP_HASH_SALT`,
+   `PYTHONANYWHERE_HOST=USERNAME.pythonanywhere.com`, `DEBUG=False`, and the
+   Brevo values if unlock emails should work.
+
+3. Build the database and static files, create the home page, and add an admin:
+
+       python manage.py migrate
+       python manage.py collectstatic --noinput
+       python manage.py bootstrap_site
+       python manage.py createsuperuser
+
+4. In the **Web** tab: **Add a new web app → Manual configuration → Python 3.13**.
+   Then set:
+
+   - **Source code:** `/home/USERNAME/namolead`
+   - **Virtualenv:** `/home/USERNAME/.virtualenvs/namolead`
+   - **WSGI file:** replace its contents with `deploy/pythonanywhere_wsgi.py`
+     (replace `USERNAME`). PythonAnywhere ignores `namolead/wsgi.py`.
+   - **Static files:**
+     - URL `/static/` → `/home/USERNAME/namolead/staticfiles/`
+     - URL `/media/` → `/home/USERNAME/namolead/media/`
+   - Turn on **Force HTTPS**, then click **Reload**.
+
+5. Open `https://USERNAME.pythonanywhere.com/` (Wagtail admin at `/admin/`).
+   `namolead.in` is not registered, so the free `pythonanywhere.com` address is
+   the public URL for now.
+
+### Email on PythonAnywhere
+
+Free accounts can only reach allowlisted hosts. `api.brevo.com` and
+`smtp-relay.brevo.com` are both allowlisted, but the repo uses Brevo's HTTPS API
+through `django-anymail`, which avoids SMTP port issues:
+
+    EMAIL_BACKEND=anymail.backends.brevo.EmailBackend
+    BREVO_API_KEY=<Brevo API v3 key>
+    DEFAULT_FROM_EMAIL=NamoLead <verified-sender@example.com>
+
+The sender must be verified in Brevo. Without a key the console email backend
+is used and unlock links are only written to the server log, so the magic-link
+gate will not work for visitors.
+
+### Backups on PythonAnywhere
+
+There is no managed backup. Periodically download `db.sqlite3` and the `media/`
+directory from the **Files** tab (or `tar` them in a console). Moving to a paid
+host later means loading a Postgres dump and copying `media/`; the Render
+blueprint below is the paid alternative.
+
+## Deploy on Render (paid Blueprint)
 
 `render.yaml` defines the Docker web service, a Postgres 16 database, and a
-1 GB persistent media disk mounted at `/app/media`. The service auto-deploys
-from `main` after CI passes.
+1 GB persistent media disk mounted at `/app/media`. This path **requires a
+payment method**: web `0.5c-512mb` ($7/mo), Postgres `0.1c-256mb` ($6/mo), and
+1 GB disk ($0.25/mo). The service auto-deploys from `main` after CI passes.
 
 1. Push `render.yaml` to GitHub.
 2. In Render: **New → Blueprint**, select this repo, and apply.
@@ -28,17 +99,14 @@ from `main` after CI passes.
 4. The first successful deploy creates the home page automatically. Open the
    service **Shell** and run `python manage.py createsuperuser` (Wagtail admin:
    `/admin/`), then publish opportunities.
-5. The service is live at its `*.onrender.com` address immediately. `namolead.in`
-   is not currently registered, so only add it as a custom domain after
-   registering it; then set `WAGTAILADMIN_BASE_URL=https://namolead.in` in the
-   dashboard.
+5. The service is live at its `*.onrender.com` address immediately. Add
+   `namolead.in` as a custom domain only after registering it; then set
+   `WAGTAILADMIN_BASE_URL=https://namolead.in` in the dashboard.
 
-Checked-in plans: web `0.5c-512mb` ($7/mo), Postgres `0.1c-256mb` ($6/mo),
-1 GB disk ($0.25/mo). Free plans sleep, lose uploaded media on restart, and
-block outbound SMTP, so they are not suitable for production. To move existing
-content, restore a Postgres dump into the Render database and copy `media/`
-to the disk (see Render's disk/SCP docs). Existing production data lives on the
-old EC2 server / its S3 backups; Render starts with an empty database.
+To move existing content, restore a Postgres dump into the Render database and
+copy `media/` to the disk (see Render's disk/SCP docs). Existing production data
+lives on the old EC2 server / its S3 backups; Render starts with an empty
+database.
 
 
 ## Deploy (EC2 free tier or Railway)
