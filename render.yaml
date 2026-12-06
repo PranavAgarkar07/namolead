@@ -22,6 +22,8 @@ services:
     # Deploy only after the GitHub Actions CI checks pass.
     autoDeployTrigger: checksPass
     preDeployCommand: python manage.py migrate --noinput
+    # Runs once, after the first successful deploy, on a fresh database.
+    initialDeployHook: python manage.py bootstrap_site
     disk:
       name: media
       mountPath: /app/media
