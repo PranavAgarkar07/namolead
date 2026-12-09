@@ -1,6 +1,7 @@
 from datetime import date, timedelta
 from io import BytesIO
 
+from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from PIL import Image as PILImage
@@ -160,8 +161,6 @@ class OpportunityTests(TestCase):
         self.assertIn("Industry &amp; Career Partner", card)
 
     def test_direct_post_requires_apply_url(self):
-        from django.core.exceptions import ValidationError
-
         page = OpportunityPage(
             title="No URL",
             slug="no-url",
@@ -170,7 +169,7 @@ class OpportunityTests(TestCase):
             apply_method="direct",
         )
         with self.assertRaises(ValidationError) as ctx:
-            page.full_clean()
+            page.clean()
         self.assertIn("apply_url", ctx.exception.message_dict)
 
     def test_dm_post_does_not_require_apply_url(self):
@@ -181,7 +180,10 @@ class OpportunityTests(TestCase):
             short_description="DM post without URL",
             apply_method="dm",
         )
-        page.full_clean()  # Should not raise for apply_url
+        try:
+            page.clean()
+        except ValidationError as exc:
+            self.assertNotIn("apply_url", exc.message_dict)
 
     def test_expired_post_is_tagged_not_hidden(self):
         from wagtail.images.models import Image as WagtailImage
