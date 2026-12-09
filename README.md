@@ -79,6 +79,36 @@ The sender must be verified in Brevo. Without a key the console email backend
 is used and unlock links are only written to the server log, so the magic-link
 gate will not work for visitors.
 
+### Disk usage on the free tier
+
+The 512 MB quota covers everything in `/home/USERNAME`, and the site's content
+is usually the smallest part of it. A typical breakdown after setup is:
+
+- `~/.virtualenvs/namolead/` (or `.venv/`): **120-180 MB** — normal
+- `~/.cache/pip/`: **60-150 MB** — downloaded wheels you no longer need
+- `.git/` plus the working tree: **15-30 MB**
+- `staticfiles/`: **10-15 MB**
+- `media/` plus `db.sqlite3`: **a few MB to ~30 MB**
+
+Run the cleanup helper after pulling or installing packages:
+
+    bash deploy/cleanup_pythonanywhere.sh --dry-run   # report only
+    bash deploy/cleanup_pythonanywhere.sh             # free the safe items
+
+It purges the pip cache, removes `__pycache__`/`.pyc` files, compacts `.git`
+with `git gc`, and vacuums SQLite. It leaves `media/original_images/`,
+`db.sqlite3`, and your code alone. Add `--drop-renditions` to also clear
+Wagtail's generated image renditions (they are rebuilt on demand, at the cost
+of a little CPU).
+
+To avoid refilling the cache on future installs:
+
+    pip install --no-cache-dir -r requirements.txt
+
+Never delete `media/original_images/` or `db.sqlite3` — those are the site's
+actual content. If two copies of the repo exist in your home directory,
+delete the one the web app does not point at.
+
 ### Backups on PythonAnywhere
 
 There is no managed backup. Periodically download `db.sqlite3` and the `media/`
