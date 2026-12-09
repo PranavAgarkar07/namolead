@@ -1,3 +1,4 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.db.models import Q
 from django.utils import timezone
@@ -17,6 +18,11 @@ class Category(models.TextChoices):
     SCHOLARSHIP = "scholarship", "Scholarship"
     HACKATHON = "hackathon", "Hackathon"
     CERTIFICATION = "certification", "Certification"
+
+
+class ApplyMethod(models.TextChoices):
+    DIRECT = "direct", "Direct official link"
+    DM = "dm", "DM NamoLead on Instagram"
 
 
 class OpportunityIndexPage(Page):
@@ -85,17 +91,53 @@ class OpportunityPage(Page):
         related_name="+",
         help_text="Card image. Landscape fills the page top; vertical images sit left of the content.",
     )
-    apply_url = models.URLField(help_text="Real destination URL. Visitors are routed via /go/<slug>/ for tracking.")
+    apply_method = models.CharField(
+        max_length=16,
+        choices=ApplyMethod.choices,
+        default=ApplyMethod.DIRECT,
+        help_text=(
+            "Direct: send visitors to the official application page. "
+            "DM: show instructions to message @namoleads on Instagram instead."
+        ),
+    )
+    apply_url = models.URLField(
+        blank=True,
+        help_text=(
+            "Official application URL. Required for direct-apply posts; "
+            "leave blank when the application method is DM."
+        ),
+    )
+    dm_instructions = models.TextField(
+        blank=True,
+        default="",
+        max_length=1000,
+        help_text=(
+            "Optional text shown above the DM button. Leave blank to use the "
+            "default: message @namoleads with the role title and a short intro."
+        ),
+    )
+    is_industry_partner = models.BooleanField(
+        default=False,
+        help_text="Show an 'Industry & Career Partner' badge on the card and post page.",
+    )
 
     content_panels = Page.content_panels + [
         FieldPanel("category"),
         FieldPanel("organization"),
+        FieldPanel("is_industry_partner"),
         FieldPanel("featured_image"),
         FieldPanel("deadline"),
         FieldPanel("body"),
         InlinePanel("gallery_images", heading="More images", label="Image"),
         FieldPanel("short_description"),
-        FieldPanel("apply_url"),
+        MultiFieldPanel(
+            [
+                FieldPanel("apply_method"),
+                FieldPanel("apply_url"),
+                FieldPanel("dm_instructions"),
+            ],
+            heading="How to apply",
+        ),
     ]
 
     search_fields = Page.search_fields + [
@@ -103,6 +145,17 @@ class OpportunityPage(Page):
         index.SearchField("short_description"),
         index.SearchField("body"),
     ]
+
+    @property
+    def is_dm_apply(self):
+        return self.apply_method == ApplyMethod.DM
+
+    def clean(self):
+        super().clean()
+        if self.apply_method == ApplyMethod.DIRECT and not self.apply_url:
+            raise ValidationError(
+                {"apply_url": "A direct-apply post needs an official application URL."}
+            )
 
     @property
     def is_portrait(self):

@@ -27,6 +27,7 @@ class TrackingTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         index = seed_site()
+        cls.index = index
         cls.opp = index.add_child(
             instance=OpportunityPage(
                 title="Internship A",
@@ -50,6 +51,54 @@ class TrackingTests(TestCase):
     def test_invalid_source_falls_back_to_direct(self):
         self.client.get("/go/internship-a/?utm_source=spam")
         self.assertEqual(ClickEvent.objects.first().utm_source, "direct")
+
+    def _publish_dm_post(self):
+        page = self.index.add_child(
+            instance=OpportunityPage(
+                title="Partner Role",
+                slug="partner-role",
+                category="internship",
+                short_description="DM-only partner role",
+                apply_method="dm",
+            )
+        )
+        page.save_revision().publish()
+        return page
+
+    def test_dm_redirect_logs_dm_click_and_opens_instagram(self):
+        self._publish_dm_post()
+        response = self.client.get("/dm/partner-role/")
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, "https://ig.me/m/namoleads")
+        event = ClickEvent.objects.get()
+        self.assertEqual(event.click_type, "dm")
+
+    def test_go_on_dm_post_redirects_to_dm_without_logging(self):
+        self._publish_dm_post()
+        response = self.client.get("/go/partner-role/")
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, "/dm/partner-role/")
+        self.assertEqual(ClickEvent.objects.count(), 0)
+
+    def test_dm_on_direct_post_returns_to_post(self):
+        response = self.client.get("/dm/internship-a/")
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("/internship-a/", response.url)
+        self.assertEqual(ClickEvent.objects.count(), 0)
+
+    def test_dm_unknown_slug_404s(self):
+        self.assertEqual(self.client.get("/dm/nope/").status_code, 404)
+
+    def test_dashboard_breaks_down_apply_and_dm_clicks(self):
+        self._publish_dm_post()
+        User = get_user_model()
+        user = User.objects.create_user("staff3", password="x", is_staff=True)
+        self.client.force_login(user)
+        self.client.get("/go/internship-a/")
+        self.client.get("/dm/partner-role/")
+        response = self.client.get("/analytics/")
+        self.assertContains(response, "1 apply")
+        self.assertContains(response, "1 DM")
 
     def test_pageview_beacon_logs(self):
         response = self.client.get("/track/view/internship-a/")

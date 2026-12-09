@@ -164,6 +164,8 @@ def dashboard(request):
         "unique_visitors": unique_visitors,
         "top_source":      (top_source_row["source"] or "direct").capitalize() if top_source_row else "—",
         "top_category":    (top_cat_row["name"] or "").replace("-", " ").title() if top_cat_row else "—",
+        "apply_clicks":    clicks_qs.filter(click_type=ClickEvent.ClickType.APPLY).count(),
+        "dm_clicks":       clicks_qs.filter(click_type=ClickEvent.ClickType.DM).count(),
     }
 
     return render(

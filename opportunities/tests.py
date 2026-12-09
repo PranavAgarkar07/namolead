@@ -127,6 +127,61 @@ class OpportunityTests(TestCase):
         response = self.client.get("/internship-a/")
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Great internship")
+        self.assertContains(response, "Apply on Official Website")
+
+    def test_dm_post_shows_instagram_button_and_no_official_link(self):
+        publish(
+            self.index,
+            title="Partner Role",
+            category="internship",
+            organization="Hitachi",
+            short_description="Industry partner opening",
+            apply_method="dm",
+            is_industry_partner=True,
+        )
+        detail = self.client.get("/partner-role/").content.decode()
+        self.assertIn("DM us on Instagram", detail)
+        self.assertIn("Industry &amp; Career Partner", detail)
+        self.assertIn("/dm/partner-role/", detail)
+        self.assertNotIn("Apply on Official Website", detail)
+        self.assertNotIn("/go/partner-role/", detail)
+
+    def test_dm_post_badge_appears_on_list_card(self):
+        publish(
+            self.index,
+            title="Partner Card",
+            category="simulation",
+            short_description="Partner card body",
+            apply_method="dm",
+            is_industry_partner=True,
+        )
+        card = self.client.get("/api/search/", {"q": "Partner Card"}).json()["html"]
+        self.assertIn("Partner Card", card)
+        self.assertIn("Industry &amp; Career Partner", card)
+
+    def test_direct_post_requires_apply_url(self):
+        from django.core.exceptions import ValidationError
+
+        page = OpportunityPage(
+            title="No URL",
+            slug="no-url",
+            category="internship",
+            short_description="Missing apply URL",
+            apply_method="direct",
+        )
+        with self.assertRaises(ValidationError) as ctx:
+            page.full_clean()
+        self.assertIn("apply_url", ctx.exception.message_dict)
+
+    def test_dm_post_does_not_require_apply_url(self):
+        page = OpportunityPage(
+            title="DM Valid",
+            slug="dm-valid",
+            category="internship",
+            short_description="DM post without URL",
+            apply_method="dm",
+        )
+        page.full_clean()  # Should not raise for apply_url
 
     def test_expired_post_is_tagged_not_hidden(self):
         from wagtail.images.models import Image as WagtailImage

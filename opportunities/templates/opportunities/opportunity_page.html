@@ -40,14 +40,28 @@
     <div class="govuk-grid-column-one-third">
       <div class="nlc-card">
         <h3 class="govuk-heading-s">Quick links</h3>
-        {% url 'opportunities:go' page.slug as go_url %}
-        <a href="{{ go_url }}" class="govuk-button govuk-button--orange" style="width: 100%; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px;">
-          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-          <span>Apply on Official Website</span>
-        </a>
-        <p class="govuk-body-s" style="margin-top: 15px; margin-bottom: 0; color: var(--govuk-secondary-text);">
-          {% if page.is_expired %}This opportunity has expired.{% elif page.deadline %}Apply by {{ page.deadline|date:"j M Y" }}.{% else %}Open application deadline.{% endif %}
-        </p>
+        {% if page.is_dm_apply %}
+          <a href="{% url 'opportunities:dm' page.slug %}" class="govuk-button govuk-button--orange" style="width: 100%; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            <span>DM us on Instagram</span>
+          </a>
+          <p class="govuk-body-s" style="margin-top: 15px; margin-bottom: 0; color: var(--govuk-secondary-text);">
+            {% if page.dm_instructions %}
+              {{ page.dm_instructions }}
+            {% else %}
+              Message <strong>@namoleads</strong> with this role's title and a short intro. Our team will send the application details.
+            {% endif %}
+          </p>
+        {% else %}
+          {% url 'opportunities:go' page.slug as go_url %}
+          <a href="{{ go_url }}" class="govuk-button govuk-button--orange" style="width: 100%; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            <span>Apply on Official Website</span>
+          </a>
+          <p class="govuk-body-s" style="margin-top: 15px; margin-bottom: 0; color: var(--govuk-secondary-text);">
+            {% if page.is_expired %}This opportunity has expired.{% elif page.deadline %}Apply by {{ page.deadline|date:"j M Y" }}.{% else %}Open application deadline.{% endif %}
+          </p>
+        {% endif %}
       </div>
     </div>
   </div>
@@ -58,11 +72,18 @@
   <span class="govuk-body-s" style="margin-bottom: 0; font-weight: 600;">
     {% if page.is_expired %}Deadline passed{% elif page.deadline %}Apply by {{ page.deadline|date:"j M" }}{% else %}Open application{% endif %}
   </span>
-  {% url 'opportunities:go' page.slug as go_url %}
-  <a href="{{ go_url }}" class="govuk-button govuk-button--orange" style="margin-bottom: 0; display: inline-flex; align-items: center; gap: 6px;">
-    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-    <span>Apply now</span>
-  </a>
+  {% if page.is_dm_apply %}
+    <a href="{% url 'opportunities:dm' page.slug %}" class="govuk-button govuk-button--orange" style="margin-bottom: 0; display: inline-flex; align-items: center; gap: 6px;">
+      <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+      <span>DM to apply</span>
+    </a>
+  {% else %}
+    {% url 'opportunities:go' page.slug as go_url %}
+    <a href="{{ go_url }}" class="govuk-button govuk-button--orange" style="margin-bottom: 0; display: inline-flex; align-items: center; gap: 6px;">
+      <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      <span>Apply now</span>
+    </a>
+  {% endif %}
 </div>
 <div class="apply-bar-spacer"></div>
 {% endblock %}
