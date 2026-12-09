@@ -16,14 +16,6 @@
   {% elif page.deadline %}
     <span class="govuk-body-s" style="margin-bottom: 0;">Apply by <strong>{{ page.deadline|date:"j M" }}</strong></span>
   {% endif %}
-  {% if page.is_dm_apply %}
-    <a href="{{ dm_url }}" class="govuk-button" style="margin-left: auto;">
-      <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-      DM us on Instagram
-    </a>
-  {% else %}
-    <a href="{{ go_url }}" class="govuk-button" style="margin-left: auto;">Apply now</a>
-  {% endif %}
 </div>
 
 <!-- Title -->
