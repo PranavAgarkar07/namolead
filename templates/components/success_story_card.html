@@ -22,7 +22,7 @@
         <p class="govuk-body-s" style="margin-bottom: 8px; color: var(--orange-ink); font-weight: 700;">{{ post.role_or_program }}</p>
       {% endif %}
       {% if post.short_summary %}
-        <p class="govuk-body" style="margin-bottom: 0; color: var(--ink-muted); font-size: var(--govuk-font-size-14); line-height: 1.55;">{{ post.short_summary|truncatechars:180 }}</p>
+        <p class="govuk-body nlc-story-card__summary" style="margin-bottom: 0; color: var(--ink-muted); font-size: var(--govuk-font-size-14); line-height: 1.55;">{{ post.short_summary|truncatechars:180 }}</p>
       {% endif %}
     </div>
     <div class="nlc-card__meta" style="display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); margin-top: auto;">

@@ -2104,7 +2104,8 @@ h1, h2, h3, h4 {
 
 .nlc-story-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Fills the row on desktop and collapses cleanly on smaller screens. */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 24px;
 }
 
@@ -2115,24 +2116,29 @@ h1, h2, h3, h4 {
 }
 
 .nlc-story-card__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--surface-3);
   border: 1px solid var(--border);
-  padding: 10px;
-  height: 280px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .nlc-story-card__media img {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Bias the crop toward the top so faces stay in frame on portrait photos. */
+  object-position: center 28%;
   display: block;
   transition: transform 0.3s ease;
+}
+
+.nlc-story-card__summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .nlc-card:hover .nlc-story-card__media img {
@@ -2204,11 +2210,15 @@ h1, h2, h3, h4 {
 @media (max-width: 767px) {
   .nlc-story-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 18px;
+  }
+
+  .nlc-story-grid > .nlc-card {
+    padding: 16px;
   }
 
   .nlc-story-card__media {
-    height: 240px;
+    aspect-ratio: 16 / 10;
   }
 
   .nlc-story-spotlight {
