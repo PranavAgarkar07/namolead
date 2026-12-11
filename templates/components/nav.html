@@ -33,6 +33,9 @@
           <a href="/opportunities/" class="govuk-service-navigation__link" {% if request.path == '/opportunities/' %}aria-current="page"{% endif %}>Opportunities</a>
         </li>
         <li class="govuk-service-navigation__item">
+          <a href="/success-stories/" class="govuk-service-navigation__link" {% if '/success-stories/' in request.path %}aria-current="page"{% endif %}>Success Stories</a>
+        </li>
+        <li class="govuk-service-navigation__item">
           <a href="/about/" class="govuk-service-navigation__link" {% if request.path == '/about/' %}aria-current="page"{% endif %}>About</a>
         </li>
         <li class="govuk-service-navigation__item">

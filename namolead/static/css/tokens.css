@@ -1990,3 +1990,135 @@ h1, h2, h3, h4 {
     width: 50%;
   }
 }
+
+/* ==========================================================================
+   SUCCESS STORIES
+   ========================================================================== */
+
+.nlc-story-header {
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nlc-story-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.nlc-story-header__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  font-size: var(--govuk-font-size-14);
+  color: var(--ink);
+}
+
+.nlc-story-spotlight {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--orange);
+  padding: 28px;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow);
+}
+
+.nlc-story-poster {
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  padding: 8px;
+}
+
+.nlc-story-poster__btn {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: zoom-in;
+  text-align: center;
+}
+
+.nlc-story-poster__btn img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.nlc-story-poster__zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: var(--govuk-font-size-14);
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.nlc-story-card__media {
+  overflow: hidden;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nlc-story-card__media img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.nlc-card:hover .nlc-story-card__media img {
+  transform: scale(1.02);
+}
+
+.nlc-hashtags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nlc-hashtag {
+  display: inline-block;
+  padding: 3px 9px;
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.nlc-story-cta {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 40px 30px;
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  border-bottom: 4px solid var(--orange);
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 767px) {
+  .nlc-story-spotlight {
+    padding: 20px;
+  }
+
+  .nlc-story-poster {
+    margin-bottom: 20px;
+  }
+
+  .nlc-story-cta {
+    padding: 28px 18px;
+  }
+}

@@ -1,0 +1,45 @@
+{% load wagtailimages_tags %}
+{% image post.featured_image width-800 as card_img %}
+<a href="{{ post.url }}" class="nlc-card block" style="text-decoration: none;">
+  <div style="display: flex; flex-direction: column; gap: 15px; height: 100%;">
+    {% if card_img %}
+      <div class="nlc-story-card__media">
+        <img src="{{ card_img.url }}" alt="{{ post.student_name }} — {{ post.organization }}" loading="lazy" decoding="async">
+      </div>
+    {% endif %}
+    <div style="flex: 1;">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+        <span class="govuk-tag govuk-tag--green">{{ post.get_achievement_type_display }}</span>
+        {% if post.is_featured %}
+          <span class="govuk-tag govuk-tag--blue">Featured</span>
+        {% endif %}
+        {% if post.organization %}
+          <span class="govuk-body-s" style="margin-bottom: 0; color: var(--navy); font-weight: 600;">{{ post.organization }}</span>
+        {% endif %}
+      </div>
+      <h3 style="font-size: var(--govuk-font-size-22); font-weight: 700; margin-bottom: 6px; color: var(--ink); line-height: 1.25;">{{ post.student_name }}</h3>
+      {% if post.role_or_program %}
+        <p class="govuk-body-s" style="margin-bottom: 8px; color: var(--orange-ink); font-weight: 700;">{{ post.role_or_program }}</p>
+      {% endif %}
+      {% if post.short_summary %}
+        <p class="govuk-body" style="margin-bottom: 0; color: var(--ink-muted); font-size: var(--govuk-font-size-14); line-height: 1.55;">{{ post.short_summary|truncatechars:180 }}</p>
+      {% endif %}
+    </div>
+    <div class="nlc-card__meta" style="display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); margin-top: auto;">
+      <span style="display: inline-flex; align-items: center; gap: 6px; color: var(--ink-muted); font-size: var(--govuk-font-size-14);">
+        <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+        {% if post.achieved_date %}
+          {{ post.achieved_date|date:"j M Y" }}
+        {% elif post.first_published_at %}
+          {{ post.first_published_at|date:"j M Y" }}
+        {% else %}
+          NamoLead Highlight
+        {% endif %}
+      </span>
+      <span style="font-weight: 700; color: var(--navy); display: inline-flex; align-items: center; gap: 6px; font-size: var(--govuk-font-size-14);">
+        <span>Read story</span>
+        <i class="fa-solid fa-arrow-right" style="font-size: 10px;" aria-hidden="true"></i>
+      </span>
+    </div>
+  </div>
+</a>

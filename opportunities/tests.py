@@ -391,3 +391,139 @@ class OpportunityTests(TestCase):
         self.assertContains(response, "Campus Orientation Drives")  # Event type listed
 
 
+class SuccessStoryTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        from wagtail.images.models import Image as WagtailImage
+        from .models import AchievementType, SuccessStoryIndexPage, SuccessStoryPage
+
+        cls.index = seed_site()
+        cls.story_index = cls.index.add_child(
+            instance=SuccessStoryIndexPage(
+                title="Student Success Stories",
+                slug="success-stories",
+                intro="Celebrating student selections.",
+            )
+        )
+        cls.story_index.save_revision().publish()
+
+        cls.opp = publish(
+            cls.index,
+            title="GIC Engineering Internship",
+            category="internship",
+            organization="GIC",
+            short_description="Industrial automation internship.",
+            apply_url="https://example.com/gic",
+        )
+
+        cls.portrait_img = WagtailImage.objects.create(title="Ananya Poster", file=make_png(4, 5))
+        cls.story = cls.story_index.add_child(
+            instance=SuccessStoryPage(
+                title="Ananya Kandale — Internship at GIC",
+                slug="ananya-kandale-gic-internship",
+                student_name="Ananya Kandale",
+                achievement_type=AchievementType.INTERNSHIP,
+                role_or_program="Internship Selection",
+                organization="GIC – General Industrial Controls Pvt. Ltd.",
+                featured_image=cls.portrait_img,
+                short_summary="Congratulations to Ananya Kandale on securing an internship at GIC!",
+                story_body="<p>Facilitated through <b>NamoLead</b>.</p>",
+                student_quote="Your Journey. Our Pride.",
+                hashtags="#NamoLead #AnanyaKandale #StudentSuccess",
+                is_featured=True,
+                related_opportunity=cls.opp,
+            )
+        )
+        cls.story.save_revision().publish()
+
+        cls.second_story = cls.story_index.add_child(
+            instance=SuccessStoryPage(
+                title="Rohan Sharma — Hackathon Winner",
+                slug="rohan-sharma-hackathon",
+                student_name="Rohan Sharma",
+                achievement_type=AchievementType.HACKATHON,
+                role_or_program="First Prize",
+                organization="Smart India Hackathon",
+                short_summary="Won national track.",
+                is_featured=False,
+            )
+        )
+        cls.second_story.save_revision().publish()
+
+    def test_nav_and_footer_link_to_success_stories(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'href="/success-stories/"')
+        self.assertContains(response, "Student Success Stories")
+        self.assertContains(response, "Ananya Kandale")
+
+    def test_success_story_index_renders_spotlight_and_grid(self):
+        response = self.client.get("/success-stories/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Student Success Stories")
+        self.assertContains(response, "Featured Success Story")
+        self.assertContains(response, "Ananya Kandale")
+        self.assertContains(response, "GIC – General Industrial Controls Pvt. Ltd.")
+        self.assertContains(response, "More Student Success Stories")
+        self.assertContains(response, "Rohan Sharma")
+        self.assertContains(response, "#AnanyaKandale")
+        self.assertContains(response, "Looking for internships or job opportunities?")
+
+    def test_success_story_index_filters_by_type(self):
+        response = self.client.get("/success-stories/", {"type": "hackathon"})
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Rohan Sharma")
+        self.assertNotContains(response, "Ananya Kandale")
+
+        empty = self.client.get("/success-stories/", {"type": "scholarship"})
+        self.assertEqual(empty.status_code, 200)
+        self.assertContains(empty, "No stories in this category yet")
+
+    def test_success_story_detail_page_renders_portrait_and_content(self):
+        response = self.client.get("/success-stories/ananya-kandale-gic-internship/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Ananya Kandale")
+        self.assertContains(response, "GIC – General Industrial Controls Pvt. Ltd.")
+        self.assertContains(response, "Facilitated through <b>NamoLead</b>.")
+        self.assertContains(response, "Your Journey. Our Pride.")
+        self.assertContains(response, "data-lightbox")
+        self.assertContains(response, "Click poster to enlarge")
+        self.assertContains(response, "/gic-engineering-internship/")
+        self.assertContains(response, 'aria-label="Breadcrumb"')
+        self.assertContains(response, "BreadcrumbList")
+
+    def test_success_story_detail_landscape_image_renders_top_banner(self):
+        from wagtail.images.models import Image as WagtailImage
+        from .models import AchievementType, SuccessStoryPage
+
+        wide_img = WagtailImage.objects.create(title="Wide Banner", file=make_png(2, 1))
+        wide_story = self.story_index.add_child(
+            instance=SuccessStoryPage(
+                title="Landscape Story",
+                slug="landscape-story",
+                student_name="Meera Patel",
+                achievement_type=AchievementType.PLACEMENT,
+                organization="TechCorp",
+                featured_image=wide_img,
+                short_summary="Joined TechCorp.",
+            )
+        )
+        wide_story.save_revision().publish()
+        response = self.client.get("/success-stories/landscape-story/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "data-lightbox")
+        self.assertNotContains(response, "Click poster to enlarge")
+
+    def test_seed_success_stories_command_is_idempotent(self):
+        from django.core.management import call_command
+        from .models import SuccessStoryIndexPage, SuccessStoryPage
+
+        call_command("seed_success_stories")
+        call_command("seed_success_stories")
+        self.assertEqual(SuccessStoryIndexPage.objects.count(), 1)
+        self.assertEqual(
+            SuccessStoryPage.objects.filter(slug="ananya-kandale-gic-internship").count(),
+            1,
+        )
+
+

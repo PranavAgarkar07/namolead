@@ -120,6 +120,25 @@
   </div>
 </section>
 
+{% if success_stories %}
+<!-- Student Success Stories -->
+<section class="govuk-width-container" style="margin-top: 40px; margin-bottom: 40px;">
+  <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 8px;">
+    <h2 class="govuk-heading-l" style="margin-bottom: 0;">Student Success Stories</h2>
+    <a href="{{ success_stories_page.url|default:'/success-stories/' }}" class="govuk-link" style="font-weight: 700;">
+      View all success stories <i class="fa-solid fa-arrow-right" style="font-size: 11px;" aria-hidden="true"></i>
+    </a>
+  </div>
+  <p class="govuk-body" style="color: var(--govuk-secondary-text);">Celebrating students who landed internships and career breakthroughs through NamoLead.</p>
+
+  <div class="govuk-grid-row">
+    {% for story in success_stories %}
+      <div class="govuk-grid-column-one-half">{% include "components/success_story_card.html" with post=story %}</div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 <!-- Community CTA -->
 <section class="govuk-width-container" style="margin-bottom: 40px;">
   <div class="nlc-community-cta">
