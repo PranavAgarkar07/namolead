@@ -61,105 +61,20 @@
   </nav>
   {% endif %}
 
-  <!-- Featured Spotlight -->
-  {% if featured_story %}
-  <section aria-label="Featured success story" class="nlc-story-spotlight">
-    <div class="govuk-grid-row" style="align-items: center;">
-      {% if featured_story.featured_image %}
-      <div class="govuk-grid-column-one-third">
-        {% image featured_story.featured_image max-1200x1200 as spotlight_img %}
-        <div class="nlc-story-poster">
-          <button type="button"
-                  class="nlc-story-poster__btn"
-                  data-lightbox
-                  data-lightbox-src="{{ featured_story.featured_image.file.url }}"
-                  data-lightbox-caption="{{ featured_story.student_name }} - {{ featured_story.organization }}"
-                  aria-label="Enlarge {{ featured_story.student_name }} success story poster">
-            <img src="{{ spotlight_img.url }}" alt="{{ featured_story.student_name }} - {{ featured_story.organization }}">
-            <span class="nlc-story-poster__zoom">
-              <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> Click to enlarge
-            </span>
-          </button>
-        </div>
-      </div>
-      {% endif %}
-
-      <div class="{% if featured_story.featured_image %}govuk-grid-column-two-thirds{% else %}govuk-grid-column-full{% endif %}">
-        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px;">
-          <span class="govuk-tag" style="background: var(--orange); color: #fff;">Featured Success Story</span>
-          <span class="govuk-tag govuk-tag--green">{{ featured_story.get_achievement_type_display }}</span>
-          {% if featured_story.achieved_date %}
-            <span class="govuk-body-s" style="margin-bottom: 0; color: var(--ink-muted); font-weight: 600;">
-              {{ featured_story.achieved_date|date:"j M Y" }}
-            </span>
-          {% endif %}
-        </div>
-
-        <h2 class="govuk-heading-l" style="margin-bottom: 8px;">{{ featured_story.student_name }}</h2>
-        <p class="govuk-body" style="color: var(--navy); font-weight: 700; margin-bottom: 14px; font-size: 18px;">
-          {% if featured_story.role_or_program %}{{ featured_story.role_or_program }} at {% endif %}{{ featured_story.organization }}
-        </p>
-
-        {% if featured_story.short_summary %}
-          <p class="govuk-body" style="margin-bottom: 16px;">{{ featured_story.short_summary }}</p>
-        {% endif %}
-
-        {% if featured_story.student_quote %}
-          <div class="govuk-inset-text" style="margin-bottom: 18px;">
-            <p class="govuk-body" style="margin-bottom: 0; font-style: italic;">{{ featured_story.student_quote }}</p>
-          </div>
-        {% endif %}
-
-        {% if featured_story.hashtag_list %}
-          <div class="nlc-hashtags" style="margin-bottom: 20px;">
-            {% for tag in featured_story.hashtag_list %}
-              <span class="nlc-hashtag">{{ tag }}</span>
-            {% endfor %}
-          </div>
-        {% endif %}
-
-        <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
-          <a href="{{ featured_story.url }}" class="govuk-button govuk-button--orange" style="margin-bottom: 0;">
-            <span>Read Full Story</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-          <a href="/opportunities/" class="govuk-button govuk-button--secondary" style="margin-bottom: 0;">
-            Browse Opportunities
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-  {% endif %}
-
-  <!-- More / Filtered Stories Grid -->
-  {% if active_type %}
-    <section aria-label="Filtered success stories" style="margin-bottom: 40px;">
-      <div class="govuk-grid-row">
+  <!-- Unified Stories Grid (Latest First) -->
+  {% if stories %}
+    <section aria-label="Student success stories" style="margin-bottom: 44px;">
+      <div class="nlc-story-grid">
         {% for story in stories %}
-          <div class="govuk-grid-column-one-half">
-            {% include "components/success_story_card.html" with post=story %}
-          </div>
-        {% empty %}
-          <div class="govuk-grid-column-full">
-            {% include "components/empty-state.html" with title="No stories in this category yet" body="Try viewing all student success stories or browse open opportunities." action_label="View all stories" action_url=page.url %}
-          </div>
+          {% include "components/success_story_card.html" with post=story %}
         {% endfor %}
       </div>
     </section>
-  {% elif grid_stories %}
-    <section aria-label="More student success stories" style="margin-top: 36px; margin-bottom: 40px;">
-      <h2 class="govuk-heading-l" style="margin-bottom: 8px;">More Student Success Stories</h2>
-      <p class="govuk-body" style="color: var(--ink-muted); margin-bottom: 20px;">Every selection reflects dedication, guidance, and timely access to the right opportunity.</p>
-      <div class="govuk-grid-row">
-        {% for story in grid_stories %}
-          <div class="govuk-grid-column-one-half">
-            {% include "components/success_story_card.html" with post=story %}
-          </div>
-        {% endfor %}
-      </div>
+  {% elif active_type %}
+    <section style="margin-bottom: 40px;">
+      {% include "components/empty-state.html" with title="No stories in this category yet" body="Try viewing all student success stories or browse open opportunities." action_label="View all stories" action_url=page.url %}
     </section>
-  {% elif not featured_story %}
+  {% else %}
     <section style="margin-bottom: 40px;">
       {% include "components/empty-state.html" with title="Success stories coming soon" body="We are documenting our students' latest internships, placements, and selections. Explore active opportunities in the meantime." action_label="Browse Opportunities" action_url="/opportunities/" %}
     </section>

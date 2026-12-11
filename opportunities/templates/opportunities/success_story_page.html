@@ -24,22 +24,8 @@
 <article>
   {% include "components/breadcrumbs.html" %}
 
-  {% if page.featured_image and not page.is_portrait %}
-    {% image page.featured_image max-1200x1200 as hero %}
-    <div style="margin-bottom: 30px;">
-      <button type="button"
-              style="background: transparent; border: 0; padding: 0; cursor: zoom-in; width: 100%;"
-              data-lightbox
-              data-lightbox-src="{{ page.featured_image.file.url }}"
-              data-lightbox-caption="{{ page.student_name }} - {{ page.organization }}"
-              aria-label="View {{ page.title }} image larger">
-        <img src="{{ hero.url }}" style="width: 100%; height: auto; border: 1px solid var(--border);" alt="{{ page.student_name }} - {{ page.organization }}">
-      </button>
-    </div>
-  {% endif %}
-
-  <div class="nlc-story-layout{% if page.featured_image and page.is_portrait %} nlc-story-layout--has-portrait{% endif %}">
-    {% if page.featured_image and page.is_portrait %}
+  <div class="nlc-story-layout{% if page.featured_image %} nlc-story-layout--has-portrait{% endif %}">
+    {% if page.featured_image %}
       <div class="nlc-story-layout__media">
         {% image page.featured_image max-1200x1200 as poster_img %}
         <div class="nlc-story-poster">
@@ -48,10 +34,10 @@
                   data-lightbox
                   data-lightbox-src="{{ page.featured_image.file.url }}"
                   data-lightbox-caption="{{ page.student_name }} - {{ page.organization }}"
-                  aria-label="Enlarge {{ page.student_name }} success story poster">
+                  aria-label="Enlarge {{ page.student_name }} success story image">
             <img src="{{ poster_img.url }}" alt="{{ page.student_name }} - {{ page.organization }}">
             <span class="nlc-story-poster__zoom">
-              <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> Click poster to enlarge
+              <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> Click to enlarge
             </span>
           </button>
         </div>

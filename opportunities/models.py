@@ -51,7 +51,7 @@ class OpportunityIndexPage(Page):
             )
             ctx["success_stories"] = list(
                 SuccessStoryPage.objects.live()
-                .order_by("-is_featured", F("achieved_date").desc(nulls_last=True), "-first_published_at")[:2]
+                .order_by(F("achieved_date").desc(nulls_last=True), "-first_published_at", "-id")[:2]
             )
         except (OperationalError, ProgrammingError):
             ctx["success_stories_page"] = None
@@ -403,7 +403,7 @@ class SuccessStoryIndexPage(Page):
         all_stories = (
             SuccessStoryPage.objects.child_of(self)
             .live()
-            .order_by("-is_featured", F("achieved_date").desc(nulls_last=True), "-first_published_at")
+            .order_by(F("achieved_date").desc(nulls_last=True), "-first_published_at", "-id")
         )
         filtered = all_stories
         if active_type in AchievementType.values:
@@ -411,18 +411,11 @@ class SuccessStoryIndexPage(Page):
         else:
             active_type = ""
 
-        featured_story = None
-        grid_stories = filtered
-        if not active_type and filtered.exists():
-            featured_story = filtered.first()
-            grid_stories = filtered.exclude(pk=featured_story.pk)
-
         base = request.build_absolute_uri("/")
         ctx.update(
             {
                 "stories": filtered,
-                "featured_story": featured_story,
-                "grid_stories": grid_stories,
+                "featured_story": all_stories.first(),
                 "total_stories": all_stories.count(),
                 "achievement_types": AchievementType.choices,
                 "active_type": active_type,

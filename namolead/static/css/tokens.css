@@ -2087,7 +2087,8 @@ h1, h2, h3, h4 {
 
 .nlc-story-poster__btn img {
   width: 100%;
-  height: auto;
+  max-height: 440px;
+  object-fit: contain;
   display: block;
 }
 
@@ -2101,19 +2102,34 @@ h1, h2, h3, h4 {
   color: var(--navy);
 }
 
+.nlc-story-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.nlc-story-grid > .nlc-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
 .nlc-story-card__media {
   overflow: hidden;
   background: var(--surface-3);
   border: 1px solid var(--border);
-  padding: 8px;
+  padding: 10px;
+  height: 280px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .nlc-story-card__media img {
-  width: 100%;
-  max-height: 360px;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
   object-fit: contain;
   display: block;
   transition: transform 0.3s ease;
@@ -2186,6 +2202,15 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 767px) {
+  .nlc-story-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .nlc-story-card__media {
+    height: 240px;
+  }
+
   .nlc-story-spotlight {
     padding: 20px;
   }

@@ -457,17 +457,18 @@ class SuccessStoryTests(TestCase):
         self.assertContains(response, "Student Success Stories")
         self.assertContains(response, "Ananya Kandale")
 
-    def test_success_story_index_renders_spotlight_and_grid(self):
+    def test_success_story_index_renders_unified_grid_latest_first(self):
         response = self.client.get("/success-stories/")
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Student Success Stories")
-        self.assertContains(response, "Featured Success Story")
-        self.assertContains(response, "Ananya Kandale")
-        self.assertContains(response, "GIC – General Industrial Controls Pvt. Ltd.")
-        self.assertContains(response, "More Student Success Stories")
-        self.assertContains(response, "Rohan Sharma")
-        self.assertContains(response, "#AnanyaKandale")
-        self.assertContains(response, "Looking for internships or job opportunities?")
+        html = response.content.decode()
+        self.assertIn("Student Success Stories", html)
+        self.assertIn("nlc-story-grid", html)
+        self.assertIn("Ananya Kandale", html)
+        self.assertIn("GIC – General Industrial Controls Pvt. Ltd.", html)
+        self.assertIn("Rohan Sharma", html)
+        self.assertIn("Looking for internships or job opportunities?", html)
+        # Latest added story appears first in the unified grid
+        self.assertLess(html.index("Rohan Sharma"), html.index("Ananya Kandale"))
 
     def test_success_story_index_filters_by_type(self):
         response = self.client.get("/success-stories/", {"type": "hackathon"})
@@ -487,12 +488,12 @@ class SuccessStoryTests(TestCase):
         self.assertContains(response, "Facilitated through <b>NamoLead</b>.")
         self.assertContains(response, "Your Journey. Our Pride.")
         self.assertContains(response, "data-lightbox")
-        self.assertContains(response, "Click poster to enlarge")
+        self.assertContains(response, "Click to enlarge")
         self.assertContains(response, "/gic-engineering-internship/")
         self.assertContains(response, 'aria-label="Breadcrumb"')
         self.assertContains(response, "BreadcrumbList")
 
-    def test_success_story_detail_landscape_image_renders_top_banner(self):
+    def test_success_story_detail_landscape_image_uses_sidebar_layout(self):
         from wagtail.images.models import Image as WagtailImage
         from .models import AchievementType, SuccessStoryPage
 
@@ -511,8 +512,9 @@ class SuccessStoryTests(TestCase):
         wide_story.save_revision().publish()
         response = self.client.get("/success-stories/landscape-story/")
         self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "nlc-story-layout__media")
         self.assertContains(response, "data-lightbox")
-        self.assertNotContains(response, "Click poster to enlarge")
+        self.assertContains(response, "Click to enlarge")
 
     def test_seed_success_stories_command_is_idempotent(self):
         from django.core.management import call_command
