@@ -14,31 +14,50 @@
         </span>
         <h1 class="nlc-hero__title">Verified internships, jobs &amp; scholarships. <span>Zero fees.</span></h1>
         <p class="nlc-hero__description">
-          Opportunities for Indian students, checked before they go live. Apply on the official portal &mdash; or DM us for partner roles.
+          Opportunities for Indian students, checked before they go live. Apply on the official portal, or DM us for
+          partner roles.
         </p>
 
-        <form class="nlc-home-search" action="/opportunities/" method="get" role="search">
-          <div class="nlc-home-search__field">
-            <label class="govuk-visually-hidden" for="home-q">Search opportunities</label>
-            <i class="fa-solid fa-magnifying-glass nlc-home-search__icon" aria-hidden="true"></i>
-            <input id="home-q" type="search" name="q" autocomplete="off" spellcheck="false"
-              placeholder="Search role or company">
+        <div class="nlc-hero__social">
+          <p class="nlc-hero__social-label">Follow &amp; join our community</p>
+          <div class="nlc-hero__social-btns">
+            <a href="https://chat.whatsapp.com/BBhjRrQXyyQH3ttvFA82aI" target="_blank" rel="noopener"
+              class="nlc-social-btn nlc-social-btn--wa">
+              <span class="nlc-social-btn__icon" aria-hidden="true">
+                <i class="fa-brands fa-whatsapp"></i>
+              </span>
+              <span class="nlc-social-btn__text">
+                <strong>WhatsApp</strong>
+                <small>Daily role alerts</small>
+              </span>
+            </a>
+            <a href="https://instagram.com/namoleads" target="_blank" rel="noopener"
+              class="nlc-social-btn nlc-social-btn--ig">
+              <span class="nlc-social-btn__icon" aria-hidden="true">
+                <i class="fa-brands fa-instagram"></i>
+              </span>
+              <span class="nlc-social-btn__text">
+                <strong>Instagram</strong>
+                <small>@namoleads</small>
+              </span>
+            </a>
+            <a href="https://www.linkedin.com/in/namo-lead-668278417" target="_blank" rel="noopener"
+              class="nlc-social-btn nlc-social-btn--li">
+              <span class="nlc-social-btn__icon" aria-hidden="true">
+                <i class="fa-brands fa-linkedin"></i>
+              </span>
+              <span class="nlc-social-btn__text">
+                <strong>LinkedIn</strong>
+                <small>Official page</small>
+              </span>
+            </a>
           </div>
-          <button type="submit" class="govuk-button govuk-button--orange nlc-home-search__btn">
-            <span>Search</span>
-            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </button>
-        </form>
-        <p class="nlc-home-search__hint">Search by role, company or skill. No sign-up needed &mdash; every listing links to the official source.</p>
+        </div>
 
         <div class="nlc-hero__actions">
           <a href="/opportunities/" class="govuk-button govuk-button--orange">
             <span>Browse opportunities</span>
             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-          <a href="https://chat.whatsapp.com/BBhjRrQXyyQH3ttvFA82aI" target="_blank" rel="noopener" class="govuk-button govuk-button--secondary">
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-            <span>Join WhatsApp community</span>
           </a>
         </div>
 
@@ -58,21 +77,33 @@
             </span>
           </div>
           <ul class="nlc-hero__pillar-list">
-            <li class="nlc-hero__pillar-item">
-              <i class="fa-solid fa-briefcase nlc-hero__pillar-icon" aria-hidden="true"></i>
-              <span>Corporate Internships</span>
+            <li>
+              <a href="/opportunities/?category=internship" class="nlc-hero__pillar-item">
+                <i class="fa-solid fa-briefcase nlc-hero__pillar-icon" aria-hidden="true"></i>
+                <span>Corporate Internships</span>
+                <i class="fa-solid fa-arrow-right nlc-hero__pillar-arrow" aria-hidden="true"></i>
+              </a>
             </li>
-            <li class="nlc-hero__pillar-item">
-              <i class="fa-solid fa-laptop-code nlc-hero__pillar-icon" aria-hidden="true"></i>
-              <span>Job Simulations</span>
+            <li>
+              <a href="/opportunities/?category=simulation" class="nlc-hero__pillar-item">
+                <i class="fa-solid fa-laptop-code nlc-hero__pillar-icon" aria-hidden="true"></i>
+                <span>Job Simulations</span>
+                <i class="fa-solid fa-arrow-right nlc-hero__pillar-arrow" aria-hidden="true"></i>
+              </a>
             </li>
-            <li class="nlc-hero__pillar-item">
-              <i class="fa-solid fa-building-columns nlc-hero__pillar-icon" aria-hidden="true"></i>
-              <span>Govt &amp; Defense Exams</span>
+            <li>
+              <a href="/opportunities/?category=govt-defense" class="nlc-hero__pillar-item">
+                <i class="fa-solid fa-building-columns nlc-hero__pillar-icon" aria-hidden="true"></i>
+                <span>Govt &amp; Defense Exams</span>
+                <i class="fa-solid fa-arrow-right nlc-hero__pillar-arrow" aria-hidden="true"></i>
+              </a>
             </li>
-            <li class="nlc-hero__pillar-item">
-              <i class="fa-solid fa-graduation-cap nlc-hero__pillar-icon" aria-hidden="true"></i>
-              <span>Student Scholarships</span>
+            <li>
+              <a href="/opportunities/?category=scholarship" class="nlc-hero__pillar-item">
+                <i class="fa-solid fa-graduation-cap nlc-hero__pillar-icon" aria-hidden="true"></i>
+                <span>Student Scholarships</span>
+                <i class="fa-solid fa-arrow-right nlc-hero__pillar-arrow" aria-hidden="true"></i>
+              </a>
             </li>
           </ul>
         </div>
@@ -85,32 +116,33 @@
 <section class="nlc-home-section" aria-labelledby="home-categories-heading">
   <div class="nlc-home-section__head">
     <h2 class="govuk-heading-l" id="home-categories-heading">What are you looking for?</h2>
-    <p class="govuk-body" style="color: var(--ink-muted); margin-bottom: 0;">Jump straight to the type of opportunity you need.</p>
+    <p class="govuk-body" style="color: var(--ink-muted); margin-bottom: 0;">Jump straight to the type of opportunity
+      you need.</p>
   </div>
   <div class="nlc-home-tiles">
     {% for value, label in categories %}
-      <a href="/opportunities/?category={{ value }}" class="nlc-home-tile">
-        <span class="nlc-home-tile__icon" aria-hidden="true">
-          {% if value == "internship" %}<i class="fa-solid fa-briefcase"></i>
-          {% elif value == "simulation" %}<i class="fa-solid fa-laptop-code"></i>
-          {% elif value == "govt-defense" %}<i class="fa-solid fa-building-columns"></i>
-          {% elif value == "scholarship" %}<i class="fa-solid fa-graduation-cap"></i>
-          {% elif value == "hackathon" %}<i class="fa-solid fa-trophy"></i>
-          {% elif value == "certification" %}<i class="fa-solid fa-certificate"></i>
-          {% else %}<i class="fa-solid fa-compass"></i>{% endif %}
-        </span>
-        <span class="nlc-home-tile__label">{{ label }}</span>
-        <span class="nlc-home-tile__desc">
-          {% if value == "internship" %}Paid, remote and on-site roles
-          {% elif value == "simulation" %}Free company-built experiences
-          {% elif value == "govt-defense" %}Official notifications and portals
-          {% elif value == "scholarship" %}Merit and need-based funding
-          {% elif value == "hackathon" %}Competitions with hiring pipelines
-          {% elif value == "certification" %}Free and low-cost upskilling
-          {% else %}Browse this category{% endif %}
-        </span>
-        <span class="nlc-home-tile__cta">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-      </a>
+    <a href="/opportunities/?category={{ value }}" class="nlc-home-tile">
+      <span class="nlc-home-tile__icon" aria-hidden="true">
+        {% if value == "internship" %}<i class="fa-solid fa-briefcase"></i>
+        {% elif value == "simulation" %}<i class="fa-solid fa-laptop-code"></i>
+        {% elif value == "govt-defense" %}<i class="fa-solid fa-building-columns"></i>
+        {% elif value == "scholarship" %}<i class="fa-solid fa-graduation-cap"></i>
+        {% elif value == "hackathon" %}<i class="fa-solid fa-trophy"></i>
+        {% elif value == "certification" %}<i class="fa-solid fa-certificate"></i>
+        {% else %}<i class="fa-solid fa-compass"></i>{% endif %}
+      </span>
+      <span class="nlc-home-tile__label">{{ label }}</span>
+      <span class="nlc-home-tile__desc">
+        {% if value == "internship" %}Paid, remote and on-site roles
+        {% elif value == "simulation" %}Free company-built experiences
+        {% elif value == "govt-defense" %}Official notifications and portals
+        {% elif value == "scholarship" %}Merit and need-based funding
+        {% elif value == "hackathon" %}Competitions with hiring pipelines
+        {% elif value == "certification" %}Free and low-cost upskilling
+        {% else %}Browse this category{% endif %}
+      </span>
+      <span class="nlc-home-tile__cta">Explore <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+    </a>
     {% endfor %}
   </div>
 </section>
@@ -125,24 +157,27 @@
       </p>
     </div>
     <a href="/opportunities/#directory" class="govuk-link nlc-home-section__link">
-      View all {{ stats.live }} listings <i class="fa-solid fa-arrow-right" style="font-size: 11px;" aria-hidden="true"></i>
+      View all {{ stats.live }} listings <i class="fa-solid fa-arrow-right" style="font-size: 11px;"
+        aria-hidden="true"></i>
     </a>
   </div>
 
   <div class="nlc-home-grid">
     {% for opp in latest_opportunities %}
-      {% include "components/card.html" with post=opp %}
+    {% include "components/card.html" with post=opp %}
     {% empty %}
-      <div class="nlc-home-grid__empty">
-        {% include "components/empty-state.html" with title="No possibilities yet" body="There are no posts to show right now." action_label="View all posts" action_url="/opportunities/#directory" %}
-      </div>
+    <div class="nlc-home-grid__empty">
+      {% include "components/empty-state.html" with title="No possibilities yet" body="There are no posts to show right
+      now." action_label="View all posts" action_url="/opportunities/#directory" %}
+    </div>
     {% endfor %}
   </div>
 
   <div class="nlc-cta-banner">
     <div class="nlc-cta-banner__content">
       <h3 class="govuk-heading-m" style="margin-top: 0;">Looking for More Roles &amp; Filters?</h3>
-      <p class="govuk-body" style="margin-bottom: 0;">Search by keyword, filter by categories, and explore all {{ stats.live }} active listings.</p>
+      <p class="govuk-body" style="margin-bottom: 0;">Search by keyword, filter by categories, and explore all {{
+        stats.live }} active listings.</p>
     </div>
     <a href="/opportunities/#directory" class="govuk-button">See All Opportunities</a>
   </div>
@@ -163,12 +198,14 @@
     <li class="nlc-home-step">
       <span class="nlc-home-step__num" aria-hidden="true">2</span>
       <h3 class="nlc-home-step__title">Check the source</h3>
-      <p class="nlc-home-step__text">Every post names the organisation and links to the official page or a NamoLead DM intro.</p>
+      <p class="nlc-home-step__text">Every post names the organisation and links to the official page or a NamoLead DM
+        intro.</p>
     </li>
     <li class="nlc-home-step">
       <span class="nlc-home-step__num" aria-hidden="true">3</span>
       <h3 class="nlc-home-step__title">Apply your way</h3>
-      <p class="nlc-home-step__text">Use the official portal for direct posts. For partner roles, DM us and we introduce you.</p>
+      <p class="nlc-home-step__text">Use the official portal for direct posts. For partner roles, DM us and we introduce
+        you.</p>
     </li>
   </ol>
 </section>
@@ -180,13 +217,15 @@
       <span class="govuk-tag govuk-tag--blue" style="margin-bottom: 12px;">
         <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Our promise
       </span>
-      <h2 class="govuk-heading-l" id="home-trust-heading" style="margin-bottom: 12px;">No fees. No middlemen. No &ldquo;registration charge.&rdquo;</h2>
+      <h2 class="govuk-heading-l" id="home-trust-heading" style="margin-bottom: 12px;">No fees. No middlemen. No
+        &ldquo;registration charge.&rdquo;</h2>
       <p class="govuk-body" style="color: var(--ink-muted);">
         Genuine internships never ask you to pay. We check the organisation, the official domain and the
         application path before a listing goes live. If a post ever asks for money, tell us and it comes down.
       </p>
       <div class="nlc-home-trustblock__links">
-        <a href="/about/" class="govuk-link">How we verify listings <i class="fa-solid fa-arrow-right" style="font-size: 11px;" aria-hidden="true"></i></a>
+        <a href="/about/" class="govuk-link">How we verify listings <i class="fa-solid fa-arrow-right"
+            style="font-size: 11px;" aria-hidden="true"></i></a>
         <a href="https://instagram.com/namoleads" target="_blank" rel="noopener" class="govuk-link">Report a listing</a>
       </div>
     </div>
@@ -216,7 +255,7 @@
 
   <div class="nlc-home-grid">
     {% for story in success_stories %}
-      {% include "components/success_story_card.html" with post=story %}
+    {% include "components/success_story_card.html" with post=story %}
     {% endfor %}
   </div>
 </section>
@@ -224,59 +263,88 @@
 
 <!-- Community -->
 <section class="nlc-home-section" aria-labelledby="home-community-heading">
+  <div class="nlc-home-section__head">
+    <h2 class="govuk-heading-l" id="home-community-heading">Join the community</h2>
+    <p class="govuk-body" style="color: var(--ink-muted); margin-bottom: 0;">
+      Pick the channel you already use: both are free, and neither sells your data.
+    </p>
+  </div>
+
   <div class="nlc-home-community">
     <div class="nlc-home-community__card nlc-home-community__card--whatsapp">
-      <span class="nlc-home-community__icon" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span>
-      <div class="nlc-home-community__body">
-        <h2 class="govuk-heading-m" id="home-community-heading" style="margin-top: 0; margin-bottom: 8px;">
-          Get verified roles before they hit the site.
-        </h2>
-        <p class="govuk-body" style="margin-bottom: 14px; color: rgba(255,255,255,0.88);">
-          Join the NamoLead WhatsApp community for new internships, deadlines and application tips.
-          No spam. No fees. No forwarded scam links.
-        </p>
-        <ul class="nlc-home-community__list">
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> First look at new roles</li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Deadline reminders</li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> One weekly digest</li>
-        </ul>
+      <div class="nlc-home-community__head">
+        <span class="nlc-home-community__icon" aria-hidden="true"><i class="fa-brands fa-whatsapp"></i></span>
+        <h3 class="nlc-home-community__title">Get verified roles before they hit the site.</h3>
+      </div>
 
-        <div class="nlc-home-community__actions">
-          <div>
-            <a href="https://chat.whatsapp.com/BBhjRrQXyyQH3ttvFA82aI" target="_blank" rel="noopener" class="govuk-button">
-              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-              <span>Join WhatsApp community</span>
-            </a>
-            <p class="nlc-home-community__note">Leave anytime. We never ask for money.</p>
-          </div>
+      <p class="nlc-home-community__lead">
+        Join the NamoLead WhatsApp community for new internships, deadlines and application tips.
+        No spam. No fees. No forwarded scam links.
+      </p>
 
-          <figure class="nlc-home-community__qr">
-            <img src="{% static 'img/whatsapp-qr.png' %}" width="168" height="168" loading="lazy"
-              alt="QR code to join the NamoLead WhatsApp community">
-            <figcaption class="nlc-home-community__qr-cap">
-              Scan with your phone<br>
-              <a href="https://chat.whatsapp.com/BBhjRrQXyyQH3ttvFA82aI" target="_blank" rel="noopener" class="nlc-home-community__qr-link">chat.whatsapp.com/BBhjRrQXyyQH3ttvFA82aI</a>
-            </figcaption>
-          </figure>
+      <ul class="nlc-home-community__list">
+        <li><i class="fa-solid fa-check" aria-hidden="true"></i> First look at new roles</li>
+        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Deadline reminders</li>
+        <li><i class="fa-solid fa-check" aria-hidden="true"></i> One weekly digest</li>
+      </ul>
+
+      <div class="nlc-home-community__actions">
+        <div class="nlc-home-community__cta">
+          <a href="https://chat.whatsapp.com/BBhjRrQXyyQH3ttvFA82aI" target="_blank" rel="noopener"
+            class="govuk-button govuk-button--whatsapp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            <span>Join WhatsApp community</span>
+          </a>
+          <p class="nlc-home-community__note">Leave anytime. We never ask for money.</p>
         </div>
+
+        <figure class="nlc-home-community__qr">
+          <img src="{% static 'img/whatsapp-qr.png' %}" width="128" height="128" loading="lazy"
+            alt="QR code to join the NamoLead WhatsApp community">
+          <figcaption class="nlc-home-community__qr-cap">
+            <span class="nlc-home-community__qr-label">Scan to join</span>
+          </figcaption>
+        </figure>
       </div>
     </div>
 
-    <div class="nlc-home-community__card">
-      <span class="nlc-home-community__icon nlc-home-community__icon--ig" aria-hidden="true"><i class="fa-brands fa-instagram"></i></span>
-      <div class="nlc-home-community__body">
-        <h2 class="govuk-heading-m" style="margin-top: 0; margin-bottom: 8px;">Prefer Instagram?</h2>
-        <p class="govuk-body" style="margin-bottom: 14px; color: var(--ink-muted);">
-          Daily drops, reels and student wins on <strong>@namoleads</strong>. Follow for the earliest link to every new role.
-        </p>
-        <a href="https://instagram.com/namoleads" target="_blank" rel="noopener" class="govuk-button govuk-button--orange">
-          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-          <span>Follow @namoleads</span>
-        </a>
-        <p class="nlc-home-community__note" style="color: var(--ink-muted);">
-          For partners and alumni &rarr;
-          <a href="https://www.linkedin.com/in/namo-lead-668278417" target="_blank" rel="noopener" class="govuk-link">LinkedIn</a>
-        </p>
+    <div class="nlc-home-community__card nlc-home-community__card--instagram">
+      <div class="nlc-home-community__head">
+        <span class="nlc-home-community__icon nlc-home-community__icon--ig" aria-hidden="true"><i
+            class="fa-brands fa-instagram"></i></span>
+        <h3 class="nlc-home-community__title">Prefer Instagram?</h3>
+      </div>
+
+      <p class="nlc-home-community__lead">
+        Daily drops, reels and student wins on <strong>@namoleads</strong>. Follow for the
+        earliest link to every new role.
+      </p>
+
+      <ul class="nlc-home-community__list nlc-home-community__list--light">
+        <li><i class="fa-solid fa-check" aria-hidden="true"></i> New roles, posted daily</li>
+        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Application tips in reels</li>
+        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Student win stories</li>
+      </ul>
+
+      <div class="nlc-home-community__actions">
+        <div class="nlc-home-community__cta">
+          <a href="https://instagram.com/namoleads" target="_blank" rel="noopener"
+            class="govuk-button govuk-button--orange">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            <span>Follow @namoleads</span>
+          </a>
+          <p class="nlc-home-community__note">DM us anytime for partner role intros.</p>
+        </div>
+
+        <div class="nlc-home-community__partner">
+          <span class="nlc-home-community__partner-label">Partners &amp; alumni</span>
+          <a href="https://www.linkedin.com/in/namo-lead-668278417" target="_blank" rel="noopener"
+            class="nlc-home-community__partner-link">
+            <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+            <span>Connect on LinkedIn</span>
+            <i class="fa-solid fa-arrow-right" style="font-size: 11px;" aria-hidden="true"></i>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -301,7 +369,8 @@
       </p>
     </details>
     <details class="nlc-home-faq__item">
-      <summary>Why do some posts say &ldquo;DM&rdquo; instead of &ldquo;Apply&rdquo;?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+      <summary>Why do some posts say &ldquo;DM&rdquo; instead of &ldquo;Apply&rdquo;?<i class="fa-solid fa-chevron-down"
+          aria-hidden="true"></i></summary>
       <p class="govuk-body">
         Partner employers ask for an introduction. DM <strong>@namoleads</strong> with the role title and
         a short intro and we connect you. No fee, ever.
@@ -314,35 +383,39 @@
       </p>
     </details>
     <details class="nlc-home-faq__item">
-      <summary>I found a fake or expired listing. What do I do?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+      <summary>I found a fake or expired listing. What do I do?<i class="fa-solid fa-chevron-down"
+          aria-hidden="true"></i></summary>
       <p class="govuk-body">
         Tell us on Instagram or by email. We remove it and warn the community the same day.
       </p>
     </details>
     <details class="nlc-home-faq__item">
       <summary>Can I share a listing with a friend?<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-      <p class="govuk-body">Yes. Share the post link rather than a screenshot so the deadline and source stay visible.</p>
+      <p class="govuk-body">Yes. Share the post link rather than a screenshot so the deadline and source stay visible.
+      </p>
     </details>
   </div>
 </section>
 
 <!-- Final CTA -->
 <section class="nlc-story-cta" aria-labelledby="home-cta-heading">
-  <p class="govuk-body-s" style="color: #ff8533; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; font-weight: 700;">
+  <p class="govuk-body-s"
+    style="color: #ff8533; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; font-weight: 700;">
     Learn &middot; Lead &middot; Grow
   </p>
   <h2 class="govuk-heading-l" id="home-cta-heading" style="color: #ffffff; margin-bottom: 12px;">
     Your next opportunity is one click away.
   </h2>
   <p class="govuk-body" style="color: rgba(255,255,255,0.88); max-width: 620px; margin: 0 auto 24px;">
-    Browse verified internships, jobs and scholarships &mdash; or join the community and let the roles come to you.
+    Browse verified internships, jobs and scholarships, or join the community and let the roles come to you.
   </p>
   <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
     <a href="/opportunities/" class="govuk-button govuk-button--orange" style="margin-bottom: 0;">
       <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
       <span>Browse opportunities</span>
     </a>
-    <a href="https://chat.whatsapp.com/BBhjRrQXyyQH3ttvFA82aI" target="_blank" rel="noopener" class="govuk-button govuk-button--secondary" style="margin-bottom: 0;">
+    <a href="https://chat.whatsapp.com/BBhjRrQXyyQH3ttvFA82aI" target="_blank" rel="noopener"
+      class="govuk-button govuk-button--secondary" style="margin-bottom: 0;">
       <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
       <span>Join WhatsApp community</span>
     </a>

@@ -60,6 +60,18 @@ class OpportunityTests(TestCase):
         self.assertContains(response, "See All Opportunities")
         self.assertContains(response, "/opportunities/")
 
+    def test_index_hero_socials_and_footer_contact_credit(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, "nlc-home-search")
+        self.assertContains(response, "nlc-hero__social")
+        self.assertContains(response, "nlc-social-btn--wa")
+        self.assertContains(response, "nlc-social-btn--ig")
+        self.assertContains(response, "nlc-social-btn--li")
+        self.assertContains(response, "tel:+919371479131")
+        self.assertContains(response, "+91 93714 79131")
+        self.assertContains(response, "Pranav Agarkar")
+
     def test_opportunities_directory_lists_all_posts(self):
         response = self.client.get("/opportunities/")
         self.assertEqual(response.status_code, 200)
