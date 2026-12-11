@@ -38,8 +38,27 @@
     </div>
   {% endif %}
 
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
+  <div class="nlc-story-layout{% if page.featured_image and page.is_portrait %} nlc-story-layout--has-portrait{% endif %}">
+    {% if page.featured_image and page.is_portrait %}
+      <div class="nlc-story-layout__media">
+        {% image page.featured_image max-1200x1200 as poster_img %}
+        <div class="nlc-story-poster">
+          <button type="button"
+                  class="nlc-story-poster__btn"
+                  data-lightbox
+                  data-lightbox-src="{{ page.featured_image.file.url }}"
+                  data-lightbox-caption="{{ page.student_name }} - {{ page.organization }}"
+                  aria-label="Enlarge {{ page.student_name }} success story poster">
+            <img src="{{ poster_img.url }}" alt="{{ page.student_name }} - {{ page.organization }}">
+            <span class="nlc-story-poster__zoom">
+              <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> Click poster to enlarge
+            </span>
+          </button>
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="nlc-story-layout__main">
       <!-- Badges -->
       <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; align-items: center;">
         <span class="govuk-tag govuk-tag--green">{{ page.get_achievement_type_display }}</span>
@@ -151,25 +170,8 @@
       {% endwith %}
     </div>
 
-    <!-- Sidebar -->
-    <aside class="govuk-grid-column-one-third">
-      {% if page.featured_image and page.is_portrait %}
-        {% image page.featured_image max-1200x1200 as poster_img %}
-        <div class="nlc-story-poster" style="margin-bottom: 24px;">
-          <button type="button"
-                  class="nlc-story-poster__btn"
-                  data-lightbox
-                  data-lightbox-src="{{ page.featured_image.file.url }}"
-                  data-lightbox-caption="{{ page.student_name }} - {{ page.organization }}"
-                  aria-label="Enlarge {{ page.student_name }} success story poster">
-            <img src="{{ poster_img.url }}" alt="{{ page.student_name }} - {{ page.organization }}">
-            <span class="nlc-story-poster__zoom">
-              <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> Click poster to enlarge
-            </span>
-          </button>
-        </div>
-      {% endif %}
-
+    <!-- Sidebar CTA -->
+    <aside class="nlc-story-layout__cta">
       <div class="nlc-card" style="border-top: 4px solid var(--orange);">
         <p class="govuk-body-s" style="color: var(--orange-ink); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;">
           Your Journey. Our Pride.
