@@ -2083,17 +2083,22 @@ h1, h2, h3, h4 {
 }
 
 .nlc-story-grid > .nlc-card {
-  /* Keep cards compact instead of stretching to fill a whole row. */
-  flex: 1 1 260px;
-  max-width: 330px;
+  flex: 1 1 420px;
+  max-width: 560px;
   height: auto;
-  display: flex;
-  flex-direction: column;
   padding: 14px;
 }
 
+.nlc-story-card__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  height: 100%;
+}
+
 .nlc-story-card__media {
-  width: 100%;
+  flex: 0 0 38%;
+  max-width: 200px;
   overflow: hidden;
   background: var(--surface-3);
   border: 1px solid var(--border);
@@ -2104,6 +2109,14 @@ h1, h2, h3, h4 {
   height: auto;
   display: block;
   transition: transform 0.3s ease;
+}
+
+.nlc-story-card__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
 }
 
 .nlc-story-card__summary {
