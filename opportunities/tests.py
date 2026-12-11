@@ -487,8 +487,9 @@ class SuccessStoryTests(TestCase):
         self.assertContains(response, "GIC – General Industrial Controls Pvt. Ltd.")
         self.assertContains(response, "Facilitated through <b>NamoLead</b>.")
         self.assertContains(response, "Your Journey. Our Pride.")
-        self.assertContains(response, "data-lightbox")
-        self.assertContains(response, "Click to enlarge")
+        self.assertContains(response, "nlc-story-layout__media")
+        self.assertNotContains(response, "data-lightbox")
+        self.assertNotContains(response, "Click to enlarge")
         self.assertContains(response, "/gic-engineering-internship/")
         self.assertContains(response, 'aria-label="Breadcrumb"')
         self.assertContains(response, "BreadcrumbList")
@@ -513,8 +514,8 @@ class SuccessStoryTests(TestCase):
         response = self.client.get("/success-stories/landscape-story/")
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "nlc-story-layout__media")
-        self.assertContains(response, "data-lightbox")
-        self.assertContains(response, "Click to enlarge")
+        self.assertNotContains(response, "data-lightbox")
+        self.assertNotContains(response, "Click to enlarge")
 
     def test_seed_success_stories_command_is_idempotent(self):
         from django.core.management import call_command

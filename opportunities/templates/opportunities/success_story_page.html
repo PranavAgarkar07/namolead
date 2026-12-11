@@ -24,22 +24,12 @@
 <article>
   {% include "components/breadcrumbs.html" %}
 
-  <div class="nlc-story-layout{% if page.featured_image %} nlc-story-layout--has-portrait{% endif %}">
+  <div class="nlc-story-layout{% if page.featured_image %} nlc-story-layout--has-portrait{% else %} nlc-story-layout--no-image{% endif %}">
     {% if page.featured_image %}
       <div class="nlc-story-layout__media">
-        {% image page.featured_image max-1200x1200 as poster_img %}
+        {% image page.featured_image max-800x800 as poster_img %}
         <div class="nlc-story-poster">
-          <button type="button"
-                  class="nlc-story-poster__btn"
-                  data-lightbox
-                  data-lightbox-src="{{ page.featured_image.file.url }}"
-                  data-lightbox-caption="{{ page.student_name }} - {{ page.organization }}"
-                  aria-label="Enlarge {{ page.student_name }} success story image">
-            <img src="{{ poster_img.url }}" alt="{{ page.student_name }} - {{ page.organization }}">
-            <span class="nlc-story-poster__zoom">
-              <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> Click to enlarge
-            </span>
-          </button>
+          <img src="{{ poster_img.url }}" alt="{{ page.student_name }} - {{ page.organization }}">
         </div>
       </div>
     {% endif %}
@@ -57,7 +47,7 @@
       </div>
 
       <!-- Title -->
-      <h1 class="govuk-heading-xl" style="margin-bottom: 20px;">{{ page.title }}</h1>
+      <h1 class="govuk-heading-l" style="margin-bottom: 20px;">{{ page.title }}</h1>
 
       <!-- Key Facts -->
       <dl class="govuk-summary-list" style="margin-bottom: 28px;">

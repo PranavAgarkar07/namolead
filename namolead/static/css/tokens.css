@@ -2075,33 +2075,6 @@ h1, h2, h3, h4 {
   padding: 8px;
 }
 
-.nlc-story-poster__btn {
-  display: block;
-  width: 100%;
-  background: transparent;
-  border: 0;
-  padding: 0;
-  cursor: zoom-in;
-  text-align: center;
-}
-
-.nlc-story-poster__btn img {
-  width: 100%;
-  max-height: 440px;
-  object-fit: contain;
-  display: block;
-}
-
-.nlc-story-poster__zoom {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-  font-size: var(--govuk-font-size-14);
-  font-weight: 600;
-  color: var(--navy);
-}
-
 .nlc-story-grid {
   display: grid;
   /* Fills the row on desktop and collapses cleanly on smaller screens. */
@@ -2178,32 +2151,63 @@ h1, h2, h3, h4 {
   gap: 24px;
 }
 
-@media (min-width: 768px) {
+.nlc-story-layout__media {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.nlc-story-poster img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (min-width: 640px) {
   .nlc-story-layout {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    column-gap: 30px;
+    grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    column-gap: 24px;
     row-gap: 24px;
     align-items: start;
   }
 
-  .nlc-story-layout__main {
+  .nlc-story-layout__media {
     grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+    margin: 0;
+  }
+
+  .nlc-story-layout__main {
+    grid-column: 2;
     grid-row: 1 / span 2;
   }
 
-  .nlc-story-layout__media {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
   .nlc-story-layout__cta {
-    grid-column: 2;
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .nlc-story-layout--no-image {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nlc-story-layout--no-image .nlc-story-layout__main {
+    grid-column: 1;
     grid-row: 1;
   }
 
-  .nlc-story-layout--has-portrait .nlc-story-layout__cta {
+  .nlc-story-layout--no-image .nlc-story-layout__cta {
+    grid-column: 1;
     grid-row: 2;
+  }
+}
+
+@media (min-width: 960px) {
+  .nlc-story-layout {
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    column-gap: 32px;
   }
 }
 
@@ -2218,7 +2222,7 @@ h1, h2, h3, h4 {
   }
 
   .nlc-story-card__media {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
   }
 
   .nlc-story-spotlight {
