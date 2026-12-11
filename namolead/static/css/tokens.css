@@ -454,11 +454,11 @@ h1, h2, h3, h4 {
 }
 
 .govuk-button--secondary:hover {
-  background: var(--navy);
-  border-color: var(--navy);
-  border-bottom-color: #081726;
-  color: #ffffff !important;
-  box-shadow: 0 4px 12px rgba(16, 42, 67, 0.2);
+  background: var(--orange-soft);
+  border-color: var(--orange);
+  border-bottom-color: var(--orange-strong);
+  color: var(--navy) !important;
+  box-shadow: 0 4px 12px rgba(16, 42, 67, 0.14);
   transform: translateY(-1px);
 }
 
