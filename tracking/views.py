@@ -82,7 +82,7 @@ def dashboard(request):
     ):
         views = views_by_title.get(row["opportunity__title"], 0)
         per_post.append({
-            "title":    row["opportunity__title"] or "—",
+            "title":    row["opportunity__title"] or "-",
             "category": row["opportunity__category"] or "",
             "clicks":   row["clicks"],
             "views":    views,
@@ -147,7 +147,7 @@ def dashboard(request):
     recent_events = []
     for ev in clicks_qs.select_related("opportunity").order_by("-timestamp")[:20]:
         recent_events.append({
-            "title":     ev.opportunity.title if ev.opportunity else "—",
+            "title":     ev.opportunity.title if ev.opportunity else "-",
             "source":    ev.utm_source,
             "device":    _detect_device(ev.user_agent),
             "browser":   _detect_browser(ev.user_agent),
@@ -162,8 +162,8 @@ def dashboard(request):
         "views":           total_views,
         "ctr":             round(total_clicks / total_views, 3) if total_views else 0,
         "unique_visitors": unique_visitors,
-        "top_source":      (top_source_row["source"] or "direct").capitalize() if top_source_row else "—",
-        "top_category":    (top_cat_row["name"] or "").replace("-", " ").title() if top_cat_row else "—",
+        "top_source":      (top_source_row["source"] or "direct").capitalize() if top_source_row else "-",
+        "top_category":    (top_cat_row["name"] or "").replace("-", " ").title() if top_cat_row else "-",
         "apply_clicks":    clicks_qs.filter(click_type=ClickEvent.ClickType.APPLY).count(),
         "dm_clicks":       clicks_qs.filter(click_type=ClickEvent.ClickType.DM).count(),
     }

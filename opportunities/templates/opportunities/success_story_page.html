@@ -6,7 +6,7 @@
 {% block og_tags %}
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NamoLead">
-<meta property="og:title" content="{{ page.title }} — NamoLead Success Story">
+<meta property="og:title" content="{{ page.title }} - NamoLead Success Story">
 <meta property="og:description" content="{{ page.short_summary|default:page.organization|truncatechars:180 }}">
 {% if page.featured_image %}
   {% image page.featured_image width-1200 as og_img %}
@@ -31,9 +31,9 @@
               style="background: transparent; border: 0; padding: 0; cursor: zoom-in; width: 100%;"
               data-lightbox
               data-lightbox-src="{{ page.featured_image.file.url }}"
-              data-lightbox-caption="{{ page.student_name }} — {{ page.organization }}"
+              data-lightbox-caption="{{ page.student_name }} - {{ page.organization }}"
               aria-label="View {{ page.title }} image larger">
-        <img src="{{ hero.url }}" style="width: 100%; height: auto; border: 1px solid var(--border);" alt="{{ page.student_name }} — {{ page.organization }}">
+        <img src="{{ hero.url }}" style="width: 100%; height: auto; border: 1px solid var(--border);" alt="{{ page.student_name }} - {{ page.organization }}">
       </button>
     </div>
   {% endif %}
@@ -160,9 +160,9 @@
                   class="nlc-story-poster__btn"
                   data-lightbox
                   data-lightbox-src="{{ page.featured_image.file.url }}"
-                  data-lightbox-caption="{{ page.student_name }} — {{ page.organization }}"
+                  data-lightbox-caption="{{ page.student_name }} - {{ page.organization }}"
                   aria-label="Enlarge {{ page.student_name }} success story poster">
-            <img src="{{ poster_img.url }}" alt="{{ page.student_name }} — {{ page.organization }}">
+            <img src="{{ poster_img.url }}" alt="{{ page.student_name }} - {{ page.organization }}">
             <span class="nlc-story-poster__zoom">
               <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> Click poster to enlarge
             </span>
@@ -176,7 +176,7 @@
         </p>
         <h2 class="govuk-heading-m" style="margin-top: 0; margin-bottom: 10px;">Looking for opportunities?</h2>
         <p class="govuk-body-s" style="color: var(--ink-muted); margin-bottom: 18px;">
-          Connect with NamoLead for verified internships and career openings — or refer someone looking for opportunities!
+          Connect with NamoLead for verified internships and career openings, or refer someone looking for opportunities!
         </p>
 
         {% if page.related_opportunity and page.related_opportunity.live %}

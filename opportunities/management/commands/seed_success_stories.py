@@ -43,7 +43,7 @@ class Command(BaseCommand):
                     ),
                     cta_heading="Looking for internships or job opportunities?",
                     cta_body=(
-                        "Connect with NamoLead for curated, verified openings — or refer "
+                        "Connect with NamoLead for curated, verified openings, or refer "
                         "someone you know who is looking for opportunities."
                     ),
                 )
@@ -86,7 +86,7 @@ class Command(BaseCommand):
         )
 
         story_fields = dict(
-            title="Ananya Kandale — Internship at GIC (General Industrial Controls Pvt. Ltd.)",
+            title="Ananya Kandale - Internship at GIC (General Industrial Controls Pvt. Ltd.)",
             student_name="Ananya Kandale",
             achievement_type=AchievementType.INTERNSHIP,
             role_or_program="Internship Selection",

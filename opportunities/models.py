@@ -242,7 +242,7 @@ class TeamMember(models.Model):
         blank=True,
         on_delete=models.SET_NULL,
         related_name="+",
-        help_text="Upload a portrait photo. Will be displayed as a circle crop — square or portrait images work best.",
+        help_text="Upload a portrait photo. Will be displayed as a circle crop; square or portrait images work best.",
     )
 
     # ── Bio ──────────────────────────────────────────────────────────────────
@@ -327,7 +327,7 @@ class TeamMember(models.Model):
         verbose_name_plural = "Team Members"
 
     def __str__(self):
-        return f"{self.name} — {self.role}"
+        return f"{self.name} - {self.role}"
 
     @property
     def photo_url(self):
@@ -371,7 +371,7 @@ class SuccessStoryIndexPage(Page):
         blank=True,
         max_length=600,
         default=(
-            "Connect with NamoLead for curated, verified opportunities — or refer "
+            "Connect with NamoLead for curated, verified opportunities, or refer "
             "someone you know who is looking for their next break."
         ),
         help_text="Supporting copy in the bottom call-to-action banner.",

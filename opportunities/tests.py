@@ -419,7 +419,7 @@ class SuccessStoryTests(TestCase):
         cls.portrait_img = WagtailImage.objects.create(title="Ananya Poster", file=make_png(4, 5))
         cls.story = cls.story_index.add_child(
             instance=SuccessStoryPage(
-                title="Ananya Kandale — Internship at GIC",
+                title="Ananya Kandale - Internship at GIC",
                 slug="ananya-kandale-gic-internship",
                 student_name="Ananya Kandale",
                 achievement_type=AchievementType.INTERNSHIP,
@@ -438,7 +438,7 @@ class SuccessStoryTests(TestCase):
 
         cls.second_story = cls.story_index.add_child(
             instance=SuccessStoryPage(
-                title="Rohan Sharma — Hackathon Winner",
+                title="Rohan Sharma - Hackathon Winner",
                 slug="rohan-sharma-hackathon",
                 student_name="Rohan Sharma",
                 achievement_type=AchievementType.HACKATHON,

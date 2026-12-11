@@ -21,7 +21,7 @@ class Migration(migrations.Migration):
                 ('page_ptr', models.OneToOneField(auto_created=True, on_delete=django.db.models.deletion.CASCADE, parent_link=True, primary_key=True, serialize=False, to='wagtailcore.page')),
                 ('intro', models.TextField(blank=True, default='Celebrating NamoLead students who turned verified opportunities into real internships, placements, and career milestones.', help_text='Lead paragraph shown at the top of the Success Stories page.', max_length=1000)),
                 ('cta_heading', models.CharField(blank=True, default='Looking for internships or job opportunities?', help_text='Heading for the connect & referral call-to-action at the bottom of the page.', max_length=160)),
-                ('cta_body', models.TextField(blank=True, default='Connect with NamoLead for curated, verified opportunities — or refer someone you know who is looking for their next break.', help_text='Supporting copy in the bottom call-to-action banner.', max_length=600)),
+                ('cta_body', models.TextField(blank=True, default='Connect with NamoLead for curated, verified opportunities, or refer someone you know who is looking for their next break.', help_text='Supporting copy in the bottom call-to-action banner.', max_length=600)),
             ],
             options={
                 'verbose_name': 'Success Stories Index Page',

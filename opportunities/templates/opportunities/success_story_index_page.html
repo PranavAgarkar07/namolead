@@ -6,7 +6,7 @@
 {% block og_tags %}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NamoLead">
-<meta property="og:title" content="{{ page.title }} — NamoLead">
+<meta property="og:title" content="{{ page.title }} - NamoLead">
 <meta property="og:description" content="{{ page.intro|truncatechars:180 }}">
 {% if featured_story and featured_story.featured_image %}
   {% image featured_story.featured_image width-1200 as og_img %}
@@ -73,9 +73,9 @@
                   class="nlc-story-poster__btn"
                   data-lightbox
                   data-lightbox-src="{{ featured_story.featured_image.file.url }}"
-                  data-lightbox-caption="{{ featured_story.student_name }} — {{ featured_story.organization }}"
+                  data-lightbox-caption="{{ featured_story.student_name }} - {{ featured_story.organization }}"
                   aria-label="Enlarge {{ featured_story.student_name }} success story poster">
-            <img src="{{ spotlight_img.url }}" alt="{{ featured_story.student_name }} — {{ featured_story.organization }}">
+            <img src="{{ spotlight_img.url }}" alt="{{ featured_story.student_name }} - {{ featured_story.organization }}">
             <span class="nlc-story-poster__zoom">
               <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> Click to enlarge
             </span>
@@ -97,7 +97,7 @@
 
         <h2 class="govuk-heading-l" style="margin-bottom: 8px;">{{ featured_story.student_name }}</h2>
         <p class="govuk-body" style="color: var(--navy); font-weight: 700; margin-bottom: 14px; font-size: 18px;">
-          {% if featured_story.role_or_program %}{{ featured_story.role_or_program }} &mdash; {% endif %}{{ featured_story.organization }}
+          {% if featured_story.role_or_program %}{{ featured_story.role_or_program }} at {% endif %}{{ featured_story.organization }}
         </p>
 
         {% if featured_story.short_summary %}

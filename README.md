@@ -84,8 +84,8 @@ gate will not work for visitors.
 The 512 MB quota covers everything in `/home/USERNAME`, and the site's content
 is usually the smallest part of it. A typical breakdown after setup is:
 
-- `~/.virtualenvs/namolead/` (or `.venv/`): **120-180 MB** — normal
-- `~/.cache/pip/`: **60-150 MB** — downloaded wheels you no longer need
+- `~/.virtualenvs/namolead/` (or `.venv/`): **120-180 MB** (normal)
+- `~/.cache/pip/`: **60-150 MB** (downloaded wheels you no longer need)
 - `.git/` plus the working tree: **15-30 MB**
 - `staticfiles/`: **10-15 MB**
 - `media/` plus `db.sqlite3`: **a few MB to ~30 MB**
@@ -105,7 +105,7 @@ To avoid refilling the cache on future installs:
 
     pip install --no-cache-dir -r requirements.txt
 
-Never delete `media/original_images/` or `db.sqlite3` — those are the site's
+Never delete `media/original_images/` or `db.sqlite3`: those are the site's
 actual content. If two copies of the repo exist in your home directory,
 delete the one the web app does not point at.
 
@@ -149,7 +149,7 @@ A `.env` file must exist with POSTGRES_PASSWORD set before `docker compose up`
 (copy .env.example and fill it in).
 
 Content (opportunity posts, images) is authored in the Wagtail admin on the
-server — production is the single source of truth. The local SQLite database
+server; production is the single source of truth. The local SQLite database
 is a dev sandbox only; it is gitignored and never deployed. CI runs migrations
 on deploy automatically. A daily pg_dump + media backup is installed by the
 server bootstrap script.
@@ -164,7 +164,7 @@ app and database are healthy; 503 otherwise. The container HEALTHCHECK hits it.
 3. `docker compose up -d --build --force-recreate`
 4. Verify: `curl -i http://localhost:8000/health/` returns 200
 5. If a schema migration was part of the broken release, restore the DB from the
-   S3 backup first (see below) — never roll back code across a non-reversible
+   S3 backup first (see below); never roll back code across a non-reversible
    migration.
 
 ## Backups
