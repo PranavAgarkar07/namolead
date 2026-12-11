@@ -1,5 +1,5 @@
 from django.core.exceptions import ValidationError
-from django.db import models
+from django.db import OperationalError, ProgrammingError, models
 from django.db.models import F, Q
 from django.utils import timezone
 from datetime import timedelta
@@ -45,11 +45,17 @@ class OpportunityIndexPage(Page):
             "this_week": all_live.filter(first_published_at__gte=week_ago).count(),
         }
         ctx["categories"] = Category.choices
-        ctx["success_stories_page"] = SuccessStoryIndexPage.objects.child_of(self).live().first()
-        ctx["success_stories"] = (
-            SuccessStoryPage.objects.live()
-            .order_by("-is_featured", F("achieved_date").desc(nulls_last=True), "-first_published_at")[:2]
-        )
+        try:
+            ctx["success_stories_page"] = (
+                SuccessStoryIndexPage.objects.child_of(self).live().first()
+            )
+            ctx["success_stories"] = list(
+                SuccessStoryPage.objects.live()
+                .order_by("-is_featured", F("achieved_date").desc(nulls_last=True), "-first_published_at")[:2]
+            )
+        except (OperationalError, ProgrammingError):
+            ctx["success_stories_page"] = None
+            ctx["success_stories"] = []
         ctx["breadcrumbs"] = []
         return ctx
 

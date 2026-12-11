@@ -526,4 +526,16 @@ class SuccessStoryTests(TestCase):
             1,
         )
 
+    def test_homepage_survives_unmigrated_success_story_tables(self):
+        from unittest.mock import patch
+        from django.db import OperationalError
+
+        with patch(
+            "opportunities.models.SuccessStoryIndexPage.objects.child_of",
+            side_effect=OperationalError("no such table: opportunities_successstoryindexpage"),
+        ):
+            response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Latest Opportunities")
+
 
