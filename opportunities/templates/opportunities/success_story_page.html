@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+
+{% block title %}{{ page.title }} · NamoLead{% endblock %}
+
+{% block og_tags %}
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NamoLead">
+<meta property="og:title" content="{{ page.title }} - NamoLead Success Story">
+<meta property="og:description" content="{{ page.short_summary|default:page.organization|truncatechars:180 }}">
+{% if page.featured_image %}
+  {% image page.featured_image width-1200 as og_img %}
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ og_img.url }}">
+{% else %}
+  <meta property="og:image" content="{% if request %}{{ request.build_absolute_uri }}{% endif %}{% static 'img/og-cover.png' %}">
+{% endif %}
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ page.title }}">
+<meta name="twitter:description" content="{{ page.short_summary|default:page.organization|truncatechars:180 }}">
+{% endblock %}
+
+{% block content %}
+<article>
+  {% include "components/breadcrumbs.html" %}
+
+  <div class="nlc-story-layout{% if page.featured_image %} nlc-story-layout--has-portrait{% else %} nlc-story-layout--no-image{% endif %}">
+    {% if page.featured_image %}
+      <div class="nlc-story-layout__media">
+        {% image page.featured_image max-800x800 as poster_img %}
+        <div class="nlc-story-poster">
+          <img src="{{ poster_img.url }}" alt="{{ page.student_name }} - {{ page.organization }}">
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="nlc-story-layout__main">
+      <!-- Badges -->
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; align-items: center;">
+        <span class="govuk-tag govuk-tag--green">{{ page.get_achievement_type_display }}</span>
+        <span class="govuk-tag govuk-tag--blue">Student Success Story</span>
+        {% if page.achieved_date %}
+          <span class="govuk-body-s" style="margin-bottom: 0; color: var(--govuk-secondary-text);">
+            {{ page.achieved_date|date:"j M Y" }}
+          </span>
+        {% endif %}
+      </div>
+
+      <!-- Title -->
+      <h1 class="govuk-heading-l" style="margin-bottom: 20px;">{{ page.title }}</h1>
+
+      <!-- Key Facts -->
+      <dl class="govuk-summary-list" style="margin-bottom: 28px;">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Student</dt>
+          <dd class="govuk-summary-list__value"><strong>{{ page.student_name }}</strong></dd>
+        </div>
+        {% if page.role_or_program %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Selection</dt>
+          <dd class="govuk-summary-list__value">{{ page.role_or_program }}</dd>
+        </div>
+        {% endif %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Organization</dt>
+          <dd class="govuk-summary-list__value">{{ page.organization }}</dd>
+        </div>
+        {% if page.college_or_city %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Institution / City</dt>
+          <dd class="govuk-summary-list__value">{{ page.college_or_city }}</dd>
+        </div>
+        {% endif %}
+        {% if page.achieved_date %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Date</dt>
+          <dd class="govuk-summary-list__value">{{ page.achieved_date|date:"j M Y" }}</dd>
+        </div>
+        {% endif %}
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Facilitated Through</dt>
+          <dd class="govuk-summary-list__value" style="color: var(--govuk-success); font-weight: 700;">NamoLead</dd>
+        </div>
+      </dl>
+
+      <!-- Lead Summary -->
+      {% if page.short_summary %}
+        <p class="govuk-body-l">{{ page.short_summary }}</p>
+      {% endif %}
+
+      <!-- Full Story Body -->
+      {% if page.story_body %}
+        <div class="rich-text">
+          {{ page.story_body|richtext }}
+        </div>
+      {% endif %}
+
+      <!-- Highlight Quote -->
+      {% if page.student_quote %}
+        <div class="govuk-inset-text" style="margin: 24px 0;">
+          <p class="govuk-body" style="margin-bottom: 0; font-style: italic;">{{ page.student_quote }}</p>
+        </div>
+      {% endif %}
+
+      <!-- Gallery -->
+      {% if page.gallery_images.all %}
+        <div style="margin: 30px 0;">
+          <h2 class="govuk-heading-m">Gallery</h2>
+          <div class="govuk-grid-row">
+            {% for item in page.gallery_images.all %}
+              <div class="govuk-grid-column-one-half">
+                <div class="nlc-card" style="padding: 8px;">
+                  {% image item.image max-1200x900 as gallery_img %}
+                  <img src="{{ gallery_img.url }}"
+                       style="width: 100%; height: auto; cursor: zoom-in;"
+                       alt="{{ item.caption|default:page.title }}"
+                       data-lightbox
+                       data-lightbox-src="{{ item.image.file.url }}"
+                       data-lightbox-caption="{{ item.caption|default:page.title }}"
+                       data-lightbox-group="story-gallery-{{ page.pk }}">
+                  {% if item.caption %}
+                    <p class="govuk-body-s" style="color: var(--govuk-secondary-text); margin-top: 8px; margin-bottom: 0;">{{ item.caption }}</p>
+                  {% endif %}
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <!-- Hashtags -->
+      {% if page.hashtag_list %}
+        <div class="nlc-hashtags" style="margin-top: 24px; margin-bottom: 24px;">
+          {% for tag in page.hashtag_list %}
+            <span class="nlc-hashtag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% with parent=page.get_parent %}
+      <p class="govuk-body" style="margin-top: 24px;">
+        <a href="{{ parent.url|default:'/success-stories/' }}" class="govuk-link">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to all Success Stories
+        </a>
+      </p>
+      {% endwith %}
+    </div>
+
+    <!-- Sidebar CTA -->
+    <aside class="nlc-story-layout__cta">
+      <div class="nlc-card" style="border-top: 4px solid var(--orange);">
+        <p class="govuk-body-s" style="color: var(--orange-ink); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;">
+          Your Journey. Our Pride.
+        </p>
+        <h2 class="govuk-heading-m" style="margin-top: 0; margin-bottom: 10px;">Looking for opportunities?</h2>
+        <p class="govuk-body-s" style="color: var(--ink-muted); margin-bottom: 18px;">
+          Connect with NamoLead for verified internships and career openings, or refer someone looking for opportunities!
+        </p>
+
+        {% if page.related_opportunity and page.related_opportunity.live %}
+          <a href="{{ page.related_opportunity.url }}" class="govuk-button" style="width: 100%; margin-bottom: 10px;">
+            <i class="fa-solid fa-link" aria-hidden="true"></i>
+            <span>View Opportunity</span>
+          </a>
+        {% endif %}
+
+        <a href="/opportunities/" class="govuk-button govuk-button--orange" style="width: 100%; margin-bottom: 10px;">
+          <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+          <span>Browse Opportunities</span>
+        </a>
+
+        <a href="https://instagram.com/namoleads" target="_blank" rel="noopener" class="govuk-button govuk-button--secondary" style="width: 100%; margin-bottom: 0;">
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          <span>Connect on Instagram</span>
+        </a>
+
+        <p class="govuk-body-s" style="margin-top: 14px; margin-bottom: 0; color: var(--ink-muted); text-align: center;">
+          NamoLead &ndash; Connecting Opportunities. Empowering Students.
+        </p>
+      </div>
+    </aside>
+  </div>
+</article>
+{% endblock %}

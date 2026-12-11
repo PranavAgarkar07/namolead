@@ -11,6 +11,9 @@
     <div>
       <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap;">
         <span class="govuk-tag govuk-tag--blue">{{ post.get_category_display }}</span>
+        {% if post.is_industry_partner %}
+          <span class="govuk-tag govuk-tag--green">Industry &amp; Career Partner</span>
+        {% endif %}
         {% if post.is_expired %}
           <span class="govuk-tag govuk-tag--red">Closed</span>
         {% elif post.deadline %}

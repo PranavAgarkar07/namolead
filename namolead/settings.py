@@ -11,16 +11,28 @@ SECRET_KEY = env("DJANGO_SECRET_KEY", default="dev-insecure-key")
 DEBUG = env.bool("DEBUG", default=True)
 ALLOWED_HOSTS = ["*"] if DEBUG else env.list("ALLOWED_HOSTS", default=[])
 
-# Render injects this at runtime; trust the service hostname automatically.
+# Hosts injected by managed platforms at runtime. Render sets
+# RENDER_EXTERNAL_HOSTNAME; on PythonAnywhere set PYTHONANYWHERE_HOST to
+# "<username>.pythonanywhere.com" in .env.
 RENDER_EXTERNAL_HOSTNAME = env("RENDER_EXTERNAL_HOSTNAME", default="")
-if RENDER_EXTERNAL_HOSTNAME:
-    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+PYTHONANYWHERE_HOST = env("PYTHONANYWHERE_HOST", default="")
+
+PLATFORM_HOSTS = [
+    host for host in (RENDER_EXTERNAL_HOSTNAME, PYTHONANYWHERE_HOST) if host
+]
+for host in PLATFORM_HOSTS:
+    if host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(host)
+if PYTHONANYWHERE_HOST and ".pythonanywhere.com" not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(".pythonanywhere.com")
 
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
-if RENDER_EXTERNAL_HOSTNAME:
-    render_origin = f"https://{RENDER_EXTERNAL_HOSTNAME}"
-    if render_origin not in CSRF_TRUSTED_ORIGINS:
-        CSRF_TRUSTED_ORIGINS.append(render_origin)
+for host in PLATFORM_HOSTS:
+    origin = f"https://{host}"
+    if origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(origin)
+
+if PLATFORM_HOSTS:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     USE_X_FORWARDED_HOST = True
 
@@ -83,6 +95,9 @@ WSGI_APPLICATION = "namolead.wsgi.application"
 DATABASES = {
     "default": env.db("DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")
 }
+if DATABASES["default"]["ENGINE"] == "django.db.backends.sqlite3":
+    # PythonAnywhere's free tier uses SQLite. Wait longer for writer locks.
+    DATABASES["default"].setdefault("OPTIONS", {}).setdefault("timeout", 20)
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -115,19 +130,23 @@ MEDIA_ROOT = BASE_DIR / "media"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 WAGTAIL_SITE_NAME = "NamoLead Opportunities"
+PUBLIC_HOST = PYTHONANYWHERE_HOST or RENDER_EXTERNAL_HOSTNAME
 WAGTAILADMIN_BASE_URL = env(
     "WAGTAILADMIN_BASE_URL",
     default=(
-        f"https://{RENDER_EXTERNAL_HOSTNAME}"
-        if RENDER_EXTERNAL_HOSTNAME
-        else "http://127.0.0.1:8000"
+        f"https://{PUBLIC_HOST}" if PUBLIC_HOST else "http://127.0.0.1:8000"
     ),
 )
 LOGIN_URL = "/admin/login/"
 
 IP_HASH_SALT = env("IP_HASH_SALT", default="dev-salt")
 
-EMAIL_BACKEND = env("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")
+EMAIL_BACKEND = env(
+    "EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend"
+)
+# Used when EMAIL_BACKEND=anymail.backends.brevo.EmailBackend (PythonAnywhere
+# blocks SMTP on free accounts, but its API endpoint is allowlisted).
+ANYMAIL = {"BREVO_API_KEY": env("BREVO_API_KEY", default="")}
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="NamoLead <no-reply@namolead.in>")
 EMAIL_HOST = env("EMAIL_HOST", default="")
 EMAIL_PORT = env.int("EMAIL_PORT", default=587)

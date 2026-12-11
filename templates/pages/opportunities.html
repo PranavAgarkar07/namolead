@@ -6,7 +6,7 @@
 {% block og_tags %}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="NamoLead">
-<meta property="og:title" content="Opportunities Directory — NamoLead">
+<meta property="og:title" content="Opportunities Directory - NamoLead">
 <meta property="og:description" content="Browse and search all verified internships, virtual job simulations, government defense exams, and scholarships for Indian college students.">
 <meta property="og:url" content="{{ request.build_absolute_uri }}">
 {% endblock %}
@@ -91,7 +91,7 @@
       {% empty %}
         <div id="search-empty" class="govuk-grid-column-full">
           {% if query %}
-            {% include "components/empty-state.html" with title="No matches found" body="Nothing matches your search — try a broader term or another category filter." action_label="View all listings" action_url="/opportunities/" %}
+            {% include "components/empty-state.html" with title="No matches found" body="Nothing matches your search. Try a broader term or another category filter." action_label="View all listings" action_url="/opportunities/" %}
           {% else %}
             {% include "components/empty-state.html" with title="No opportunities listed yet" body="There are no posts in this category right now. Check back soon!" action_label="View all listings" action_url="/opportunities/" %}
           {% endif %}
@@ -105,7 +105,7 @@
     <div class="govuk-grid-row" style="align-items: center;">
       <div class="govuk-grid-column-two-thirds">
         <h2 class="govuk-heading-m" style="margin-top: 0; margin-bottom: 6px;">New opportunities drop on Instagram &amp; WhatsApp first</h2>
-        <p class="govuk-body" style="margin-bottom: 0; color: var(--ink-muted);">Early links &amp; deadline reminders &mdash; follow <strong>@namoleads</strong></p>
+        <p class="govuk-body" style="margin-bottom: 0; color: var(--ink-muted);">Early links &amp; deadline reminders: follow <strong>@namoleads</strong></p>
       </div>
       <div class="govuk-grid-column-one-third" style="display: flex; align-items: center; justify-content: flex-end;">
         <a href="https://instagram.com/namoleads" target="_blank" rel="noopener" class="govuk-button">
