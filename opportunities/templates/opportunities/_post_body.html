@@ -75,10 +75,6 @@
   </div>
 {% endif %}
 
-<!-- Telemetry Beacon -->
-{% url 'opportunities:pageview' page.slug as pageview_url %}
-<img src="{{ pageview_url }}" width="1" height="1" alt="">
-
 <!-- Bottom CTA -->
 <div style="margin-top: 30px; margin-bottom: 20px;">
   {% if page.is_dm_apply %}

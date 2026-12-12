@@ -50,17 +50,21 @@ def search_posts(request):
 def _log_click(request, page, click_type):
     """Record an outbound click. Imports stay local to avoid app-loading cycles."""
     from tracking.models import ClickEvent
-    from tracking.utils import hash_ip
+    from tracking.utils import extract_telemetry
 
-    source = request.GET.get("utm_source", "direct")
-    if source not in VALID_SOURCES:
-        source = "direct"
+    telemetry = extract_telemetry(request)
     ClickEvent.objects.create(
         opportunity=page,
         referrer=request.META.get("HTTP_REFERER", "")[:255],
-        user_agent=request.META.get("HTTP_USER_AGENT", "")[:255],
-        hashed_ip=hash_ip(request),
-        utm_source=source,
+        user_agent=telemetry["user_agent"],
+        hashed_ip=telemetry["hashed_ip"],
+        ip_group=telemetry["ip_group"],
+        visitor_id=telemetry["visitor_id"],
+        device_type=telemetry["device_type"],
+        os_name=telemetry["os_name"],
+        browser=telemetry["browser"],
+        is_bot=telemetry["is_bot"],
+        utm_source=telemetry["utm_source"],
         click_type=click_type,
     )
 
@@ -95,9 +99,21 @@ def pageview(request, slug):
     page = OpportunityPage.objects.live().filter(slug=slug).first()
     if page is not None:
         from tracking.models import PageView
-        from tracking.utils import hash_ip
+        from tracking.utils import extract_telemetry
 
-        PageView.objects.create(opportunity=page, hashed_ip=hash_ip(request))
+        telemetry = extract_telemetry(request)
+        PageView.objects.create(
+            opportunity=page,
+            path=page.url or f"/{page.slug}/",
+            hashed_ip=telemetry["hashed_ip"],
+            ip_group=telemetry["ip_group"],
+            visitor_id=telemetry["visitor_id"],
+            device_type=telemetry["device_type"],
+            os_name=telemetry["os_name"],
+            browser=telemetry["browser"],
+            is_bot=telemetry["is_bot"],
+            utm_source=telemetry["utm_source"],
+        )
     return HttpResponse(status=200)
 
 
