@@ -3,11 +3,15 @@ from django.db.models import Q
 from django.http import Http404, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.shortcuts import render
 from django.template.loader import render_to_string
+from django.urls import reverse
 from django.utils import timezone
 
-from .models import Category, OpportunityPage
+from .models import ApplyMethod, Category, OpportunityPage
 
 VALID_SOURCES = {"whatsapp", "instagram", "direct"}
+
+# Instagram's short DM link opens a conversation with @namoleads.
+INSTAGRAM_DM_URL = "https://ig.me/m/namoleads"
 
 SEARCH_LIMIT = 12
 
@@ -43,33 +47,73 @@ def search_posts(request):
 
 
 
+def _log_click(request, page, click_type):
+    """Record an outbound click. Imports stay local to avoid app-loading cycles."""
+    from tracking.models import ClickEvent
+    from tracking.utils import extract_telemetry
+
+    telemetry = extract_telemetry(request)
+    ClickEvent.objects.create(
+        opportunity=page,
+        referrer=request.META.get("HTTP_REFERER", "")[:255],
+        user_agent=telemetry["user_agent"],
+        hashed_ip=telemetry["hashed_ip"],
+        ip_group=telemetry["ip_group"],
+        visitor_id=telemetry["visitor_id"],
+        device_type=telemetry["device_type"],
+        os_name=telemetry["os_name"],
+        browser=telemetry["browser"],
+        is_bot=telemetry["is_bot"],
+        utm_source=telemetry["utm_source"],
+        click_type=click_type,
+    )
+
+
 def go_redirect(request, slug):
     page = OpportunityPage.objects.live().filter(slug=slug).first()
     if page is None:
         raise Http404
+    if page.apply_method == ApplyMethod.DM:
+        # Keep legacy /go/ links working for DM posts.
+        return HttpResponseRedirect(reverse("opportunities:dm", args=[page.slug]))
     from tracking.models import ClickEvent
-    from tracking.utils import hash_ip
 
-    source = request.GET.get("utm_source", "direct")
-    if source not in VALID_SOURCES:
-        source = "direct"
-    ClickEvent.objects.create(
-        opportunity=page,
-        referrer=request.META.get("HTTP_REFERER", "")[:255],
-        user_agent=request.META.get("HTTP_USER_AGENT", "")[:255],
-        hashed_ip=hash_ip(request),
-        utm_source=source,
-    )
+    _log_click(request, page, ClickEvent.ClickType.APPLY)
     return HttpResponseRedirect(page.apply_url)
+
+
+def dm_redirect(request, slug):
+    page = OpportunityPage.objects.live().filter(slug=slug).first()
+    if page is None:
+        raise Http404
+    if page.apply_method != ApplyMethod.DM:
+        # A direct-apply post has no DM flow; send visitors back to the post.
+        return HttpResponseRedirect(page.get_url(request))
+    from tracking.models import ClickEvent
+
+    _log_click(request, page, ClickEvent.ClickType.DM)
+    return HttpResponseRedirect(INSTAGRAM_DM_URL)
 
 
 def pageview(request, slug):
     page = OpportunityPage.objects.live().filter(slug=slug).first()
     if page is not None:
         from tracking.models import PageView
-        from tracking.utils import hash_ip
+        from tracking.utils import extract_telemetry
 
-        PageView.objects.create(opportunity=page, hashed_ip=hash_ip(request))
+        telemetry = extract_telemetry(request)
+        PageView.objects.create(
+            opportunity=page,
+            path=page.url or f"/{page.slug}/",
+            hashed_ip=telemetry["hashed_ip"],
+            ip_group=telemetry["ip_group"],
+            visitor_id=telemetry["visitor_id"],
+            device_type=telemetry["device_type"],
+            os_name=telemetry["os_name"],
+            browser=telemetry["browser"],
+            is_bot=telemetry["is_bot"],
+            utm_source=telemetry["utm_source"],
+        )
     return HttpResponse(status=200)
 
 

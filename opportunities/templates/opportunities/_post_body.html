@@ -1,51 +1,6 @@
 {% load wagtailcore_tags wagtailimages_tags opp_tags %}
 {% url 'opportunities:go' page.slug as go_url %}
-
-<!-- Category & Status -->
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; align-items: center;">
-  <span class="govuk-tag">{{ page.get_category_display }}</span>
-  {% if page.organization %}
-    <span class="govuk-body-s" style="margin-bottom: 0; color: var(--govuk-secondary-text);">{{ page.organization }}</span>
-  {% endif %}
-  {% if page.is_expired %}
-    <span class="govuk-tag govuk-tag--red">Deadline passed</span>
-  {% elif page.deadline %}
-    <span class="govuk-body-s" style="margin-bottom: 0;">Apply by <strong>{{ page.deadline|date:"j M" }}</strong></span>
-  {% endif %}
-  <a href="{{ go_url }}" class="govuk-button" style="margin-left: auto;">Apply now</a>
-</div>
-
-<!-- Title -->
-<h1 class="govuk-heading-xl" style="margin-bottom: 20px;">{{ page.title }}</h1>
-
-<!-- Key Specs -->
-<div class="govuk-summary-list" style="margin-bottom: 30px;">
-  {% if page.organization %}
-    <div class="govuk-summary-list__row">
-      <dt class="govuk-summary-list__key">Organization</dt>
-      <dd class="govuk-summary-list__value">{{ page.organization }}</dd>
-    </div>
-  {% endif %}
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Category</dt>
-    <dd class="govuk-summary-list__value">{{ page.get_category_display }}</dd>
-  </div>
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Deadline</dt>
-    <dd class="govuk-summary-list__value">{% if page.deadline %}{{ page.deadline|date:"j M Y" }}{% else %}Open Application{% endif %}</dd>
-  </div>
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Application Fee</dt>
-    <dd class="govuk-summary-list__value" style="color: var(--govuk-success);">100% Free</dd>
-  </div>
-</div>
-
-<!-- Summary -->
-{% if page.short_description %}
-  <p class="govuk-body-l">
-    {{ page.short_description }}
-  </p>
-{% endif %}
+{% url 'opportunities:dm' page.slug as dm_url %}
 
 <!-- Full Body -->
 {% if page.body %}
@@ -72,13 +27,23 @@
   </div>
 {% endif %}
 
-<!-- Telemetry Beacon -->
-{% url 'opportunities:pageview' page.slug as pageview_url %}
-<img src="{{ pageview_url }}" width="1" height="1" alt="">
-
 <!-- Bottom CTA -->
 <div style="margin-top: 30px; margin-bottom: 20px;">
-  <a href="{{ go_url }}" class="govuk-button govuk-button--start">
-    Apply on Official Website
-  </a>
+  {% if page.is_dm_apply %}
+    <a href="{{ dm_url }}" class="govuk-button govuk-button--start">
+      <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+      DM us on Instagram to apply
+    </a>
+    <p class="govuk-body" style="margin-top: 15px; color: var(--govuk-secondary-text);">
+      {% if page.dm_instructions %}
+        {{ page.dm_instructions }}
+      {% else %}
+        Message <strong>@namoleads</strong> on Instagram with this role's title and a short intro about yourself. Our team will reply with the application details.
+      {% endif %}
+    </p>
+  {% else %}
+    <a href="{{ go_url }}" class="govuk-button govuk-button--start">
+      Apply on Official Website
+    </a>
+  {% endif %}
 </div>

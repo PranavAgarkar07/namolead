@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Scroll reveal (simplified — no animations, just show)
+  // Scroll reveal (simplified: no animations, just show)
   const revealEls = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     revealEls.forEach((el) => el.classList.add("is-visible"));

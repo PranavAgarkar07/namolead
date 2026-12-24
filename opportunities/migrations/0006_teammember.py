@@ -28,7 +28,7 @@ class Migration(migrations.Migration):
                 ('sort_order', models.PositiveSmallIntegerField(default=0, help_text='Lower numbers appear first within their tier section.')),
                 ('is_active', models.BooleanField(default=True, help_text='Uncheck to hide this member from the public team page without deleting.')),
                 ('academic_year', models.CharField(default='2026–27', help_text='Academic year label (e.g. 2026–27).', max_length=16)),
-                ('photo', models.ForeignKey(blank=True, help_text='Upload a portrait photo. Will be displayed as a circle crop — square or portrait images work best.', null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='+', to='wagtailimages.image')),
+                ('photo', models.ForeignKey(blank=True, help_text='Upload a portrait photo. Will be displayed as a circle crop; square or portrait images work best.', null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='+', to='wagtailimages.image')),
             ],
             options={
                 'verbose_name': 'Team Member',

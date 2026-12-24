@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags wagtailimages_tags %}
+
+{% block title %}{{ page.title }} · NamoLead{% endblock %}
+
+{% block og_tags %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NamoLead">
+<meta property="og:title" content="{{ page.title }} - NamoLead">
+<meta property="og:description" content="{{ page.intro|truncatechars:180 }}">
+{% if featured_story and featured_story.featured_image %}
+  {% image featured_story.featured_image width-1200 as og_img %}
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{{ og_img.url }}">
+{% else %}
+  <meta property="og:image" content="{% if request %}{{ request.build_absolute_uri }}{% endif %}{% static 'img/og-cover.png' %}">
+{% endif %}
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+
+{% block content %}
+<article>
+  {% include "components/breadcrumbs.html" %}
+
+  <!-- Editorial Header -->
+  <header class="nlc-story-header">
+    <span class="govuk-tag govuk-tag--blue" style="margin-bottom: 14px;">
+      <i class="fa-solid fa-trophy" aria-hidden="true"></i> Student Success Stories
+    </span>
+    <h1 class="govuk-heading-xl" style="margin-bottom: 14px;">{{ page.title }}</h1>
+    {% if page.intro %}
+      <p class="govuk-body-l" style="max-width: 720px; margin-bottom: 20px;">{{ page.intro }}</p>
+    {% endif %}
+    <div class="nlc-story-header__meta">
+      <span class="nlc-story-header__pill">
+        <i class="fa-solid fa-award" style="color: var(--orange);" aria-hidden="true"></i>
+        <strong>{{ total_stories }}</strong> Success Stor{{ total_stories|pluralize:"y,ies" }}
+      </span>
+      <span class="nlc-story-header__pill">
+        <i class="fa-solid fa-handshake-angle" style="color: var(--success);" aria-hidden="true"></i>
+        Your Journey. Our Pride.
+      </span>
+      <span class="nlc-story-header__pill">
+        <i class="fa-solid fa-compass" style="color: var(--navy);" aria-hidden="true"></i>
+        Learn &middot; Lead &middot; Grow
+      </span>
+    </div>
+  </header>
+
+  <!-- Filter Pills -->
+  {% if total_stories %}
+  <nav class="nlc-filters" aria-label="Filter success stories by achievement type" style="margin-bottom: 28px;">
+    <a href="{{ page.url }}"
+       class="nlc-filter-tag {% if not active_type %}nlc-filter-tag--active{% endif %}"
+       {% if not active_type %}aria-current="page"{% endif %}>All Stories</a>
+    {% for value, label in achievement_types %}
+      <a href="{{ page.url }}?type={{ value }}"
+         class="nlc-filter-tag {% if value == active_type %}nlc-filter-tag--active{% endif %}"
+         {% if value == active_type %}aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+
+  <!-- Unified Stories Grid (Latest First) -->
+  {% if stories %}
+    <section aria-label="Student success stories" style="margin-bottom: 44px;">
+      <div class="nlc-story-grid">
+        {% for story in stories %}
+          {% include "components/success_story_card.html" with post=story %}
+        {% endfor %}
+      </div>
+    </section>
+  {% elif active_type %}
+    <section style="margin-bottom: 40px;">
+      {% include "components/empty-state.html" with title="No stories in this category yet" body="Try viewing all student success stories or browse open opportunities." action_label="View all stories" action_url=page.url %}
+    </section>
+  {% else %}
+    <section style="margin-bottom: 40px;">
+      {% include "components/empty-state.html" with title="Success stories coming soon" body="We are documenting our students' latest internships, placements, and selections. Explore active opportunities in the meantime." action_label="Browse Opportunities" action_url="/opportunities/" %}
+    </section>
+  {% endif %}
+
+  <!-- Connect & Refer CTA -->
+  <section class="nlc-story-cta">
+    <p class="govuk-body-s" style="color: #ff8533; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; font-weight: 700;">Your Journey. Our Pride.</p>
+    <h2 class="govuk-heading-l" style="color: #ffffff; margin-bottom: 12px;">{{ page.cta_heading|default:"Looking for internships or job opportunities?" }}</h2>
+    <p class="govuk-body" style="color: rgba(255,255,255,0.88); max-width: 620px; margin: 0 auto 24px;">
+      {{ page.cta_body|default:"Connect with NamoLead! Know someone looking for opportunities? Refer them to us." }}
+    </p>
+    <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap;">
+      <a href="/opportunities/" class="govuk-button govuk-button--orange" style="margin-bottom: 0;">
+        <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+        <span>Browse Opportunities</span>
+      </a>
+      <a href="https://instagram.com/namoleads" target="_blank" rel="noopener" class="govuk-button govuk-button--secondary" style="margin-bottom: 0;">
+        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+        <span>Connect on Instagram</span>
+      </a>
+      <a href="https://chat.whatsapp.com/BBhjRrQXyyQH3ttvFA82aI" target="_blank" rel="noopener" class="govuk-button govuk-button--secondary" style="margin-bottom: 0;">
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        <span>Join WhatsApp</span>
+      </a>
+    </div>
+    <p class="govuk-body-s" style="color: rgba(255,255,255,0.72); margin-top: 20px; margin-bottom: 0;">
+      NamoLead &ndash; Connecting Opportunities. Empowering Students.
+    </p>
+  </section>
+</article>
+{% endblock %}
