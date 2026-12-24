@@ -25,27 +25,43 @@
   {% include "components/breadcrumbs.html" %}
   {% image page.featured_image max-1200x1200 as hero %}
 
-  {% if hero %}
-    <div style="margin-bottom: 30px;">
-      <button type="button" style="background: transparent; border: 0; padding: 0; cursor: zoom-in; width: 100%;" aria-label="View {{ page.title }} image larger">
-        <img src="{{ hero.url }}" data-lightbox data-lightbox-src="{{ page.featured_image.file.url }}" data-lightbox-caption="{{ page.title }}" style="width: 100%; height: auto;" alt="">
-      </button>
-    </div>
-  {% endif %}
+  <header class="nlc-opportunity-intro{% if not hero %} nlc-opportunity-intro--no-image{% endif %}">
+    {% if hero %}
+      <div class="nlc-opportunity-media">
+        <button type="button" class="nlc-opportunity-media__zoom" aria-label="View {{ page.title }} image larger">
+          <img src="{{ hero.url }}" data-lightbox data-lightbox-src="{{ page.featured_image.file.url }}" data-lightbox-caption="{{ page.title }}" alt="">
+        </button>
+      </div>
+    {% endif %}
+    <div class="nlc-opportunity-intro__content">
+      <div class="nlc-opportunity-intro__meta">
+        <span class="govuk-tag">{{ page.get_category_display }}</span>
+        {% if page.is_industry_partner %}
+          <span class="govuk-tag govuk-tag--green">Industry &amp; Career Partner</span>
+        {% endif %}
+        {% if page.organization %}
+          <span class="nlc-opportunity-intro__organization">{{ page.organization }}</span>
+        {% endif %}
+        {% if page.is_expired %}
+          <span class="govuk-tag govuk-tag--red">Deadline passed</span>
+        {% elif page.deadline %}
+          <span class="nlc-opportunity-intro__deadline">Apply by <strong>{{ page.deadline|date:"j M Y" }}</strong></span>
+        {% endif %}
+      </div>
 
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
-      {% include "opportunities/_post_body.html" %}
-    </div>
-    <div class="govuk-grid-column-one-third">
-      <div class="nlc-card">
-        <h3 class="govuk-heading-s">Quick links</h3>
+      <h1 class="govuk-heading-xl nlc-opportunity-intro__title">{{ page.title }}</h1>
+      {% if page.short_description %}
+        <p class="govuk-body-l nlc-opportunity-intro__summary">{{ page.short_description }}</p>
+      {% endif %}
+
+      <div class="nlc-opportunity-action">
+        <h2 class="govuk-heading-s">Ready to apply?</h2>
         {% if page.is_dm_apply %}
-          <a href="{% url 'opportunities:dm' page.slug %}" class="govuk-button govuk-button--orange" style="width: 100%; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px;">
+          <a href="{% url 'opportunities:dm' page.slug %}" class="govuk-button govuk-button--orange nlc-opportunity-action__button">
             <i class="fa-brands fa-instagram" aria-hidden="true"></i>
             <span>DM us on Instagram</span>
           </a>
-          <p class="govuk-body-s" style="margin-top: 15px; margin-bottom: 0; color: var(--govuk-secondary-text);">
+          <p class="govuk-body-s nlc-opportunity-action__note">
             {% if page.dm_instructions %}
               {{ page.dm_instructions }}
             {% else %}
@@ -54,16 +70,20 @@
           </p>
         {% else %}
           {% url 'opportunities:go' page.slug as go_url %}
-          <a href="{{ go_url }}" class="govuk-button govuk-button--orange" style="width: 100%; text-align: center; display: flex; align-items: center; justify-content: center; gap: 8px;">
+          <a href="{{ go_url }}" class="govuk-button govuk-button--orange nlc-opportunity-action__button">
             <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
             <span>Apply on Official Website</span>
           </a>
-          <p class="govuk-body-s" style="margin-top: 15px; margin-bottom: 0; color: var(--govuk-secondary-text);">
+          <p class="govuk-body-s nlc-opportunity-action__note">
             {% if page.is_expired %}This opportunity has expired.{% elif page.deadline %}Apply by {{ page.deadline|date:"j M Y" }}.{% else %}Open application deadline.{% endif %}
           </p>
         {% endif %}
       </div>
     </div>
+  </header>
+
+  <div class="nlc-opportunity-content">
+    {% include "opportunities/_post_body.html" %}
   </div>
 </article>
 

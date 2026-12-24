@@ -242,7 +242,7 @@ class OpportunityTests(TestCase):
         detail = self.client.get("/expired-post/").content.decode()
         self.assertIn("Deadline passed", detail)
 
-    def test_portrait_image_sits_left_of_content(self):
+    def test_portrait_image_uses_bounded_detail_viewer(self):
         from wagtail.images.models import Image as WagtailImage
 
         img = WagtailImage.objects.create(title="Tall", file=make_png(1, 2))
@@ -256,9 +256,12 @@ class OpportunityTests(TestCase):
         )
         self.assertTrue(portrait.is_portrait)
         detail = self.client.get("/portrait-post/").content.decode()
+        self.assertIn('class="nlc-opportunity-intro', detail)
+        self.assertIn('class="nlc-opportunity-media"', detail)
+        self.assertIn('class="nlc-opportunity-media__zoom"', detail)
+        self.assertIn('class="nlc-opportunity-action"', detail)
         self.assertIn("data-lightbox", detail)  # Lightbox attribute present
         self.assertIn("data-lightbox-src=", detail)
-        self.assertIn("cursor: zoom-in", detail)  # GOV.UK detail page uses inline cursor style
 
     def test_breadcrumb_navigation(self):
         publish(

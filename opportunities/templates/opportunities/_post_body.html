@@ -2,54 +2,6 @@
 {% url 'opportunities:go' page.slug as go_url %}
 {% url 'opportunities:dm' page.slug as dm_url %}
 
-<!-- Category & Status -->
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; align-items: center;">
-  <span class="govuk-tag">{{ page.get_category_display }}</span>
-  {% if page.is_industry_partner %}
-    <span class="govuk-tag govuk-tag--green">Industry &amp; Career Partner</span>
-  {% endif %}
-  {% if page.organization %}
-    <span class="govuk-body-s" style="margin-bottom: 0; color: var(--govuk-secondary-text);">{{ page.organization }}</span>
-  {% endif %}
-  {% if page.is_expired %}
-    <span class="govuk-tag govuk-tag--red">Deadline passed</span>
-  {% elif page.deadline %}
-    <span class="govuk-body-s" style="margin-bottom: 0;">Apply by <strong>{{ page.deadline|date:"j M" }}</strong></span>
-  {% endif %}
-</div>
-
-<!-- Title -->
-<h1 class="govuk-heading-xl" style="margin-bottom: 20px;">{{ page.title }}</h1>
-
-<!-- Key Specs -->
-<div class="govuk-summary-list" style="margin-bottom: 30px;">
-  {% if page.organization %}
-    <div class="govuk-summary-list__row">
-      <dt class="govuk-summary-list__key">Organization</dt>
-      <dd class="govuk-summary-list__value">{{ page.organization }}</dd>
-    </div>
-  {% endif %}
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Category</dt>
-    <dd class="govuk-summary-list__value">{{ page.get_category_display }}</dd>
-  </div>
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Deadline</dt>
-    <dd class="govuk-summary-list__value">{% if page.deadline %}{{ page.deadline|date:"j M Y" }}{% else %}Open Application{% endif %}</dd>
-  </div>
-  <div class="govuk-summary-list__row">
-    <dt class="govuk-summary-list__key">Application Fee</dt>
-    <dd class="govuk-summary-list__value" style="color: var(--govuk-success);">100% Free</dd>
-  </div>
-</div>
-
-<!-- Summary -->
-{% if page.short_description %}
-  <p class="govuk-body-l">
-    {{ page.short_description }}
-  </p>
-{% endif %}
-
 <!-- Full Body -->
 {% if page.body %}
   <div class="rich-text">
