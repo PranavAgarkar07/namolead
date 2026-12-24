@@ -13,6 +13,7 @@ from wagtail.snippets.models import register_snippet
 
 class Category(models.TextChoices):
     INTERNSHIP = "internship", "Internship"
+    JOB = "job", "Job"
     SIMULATION = "simulation", "Virtual Job Simulation"
     GOVT_DEFENSE = "govt-defense", "Govt / Defense"
     SCHOLARSHIP = "scholarship", "Scholarship"

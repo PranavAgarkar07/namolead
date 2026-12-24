@@ -123,8 +123,9 @@
     {% for value, label in categories %}
     <a href="/opportunities/?category={{ value }}" class="nlc-home-tile">
       <span class="nlc-home-tile__icon" aria-hidden="true">
-        {% if value == "internship" %}<i class="fa-solid fa-briefcase"></i>
-        {% elif value == "simulation" %}<i class="fa-solid fa-laptop-code"></i>
+          {% if value == "internship" %}<i class="fa-solid fa-briefcase"></i>
+          {% elif value == "job" %}<i class="fa-solid fa-building-user"></i>
+          {% elif value == "simulation" %}<i class="fa-solid fa-laptop-code"></i>
         {% elif value == "govt-defense" %}<i class="fa-solid fa-building-columns"></i>
         {% elif value == "scholarship" %}<i class="fa-solid fa-graduation-cap"></i>
         {% elif value == "hackathon" %}<i class="fa-solid fa-trophy"></i>
@@ -133,8 +134,9 @@
       </span>
       <span class="nlc-home-tile__label">{{ label }}</span>
       <span class="nlc-home-tile__desc">
-        {% if value == "internship" %}Paid, remote and on-site roles
-        {% elif value == "simulation" %}Free company-built experiences
+          {% if value == "internship" %}Paid, remote and on-site roles
+          {% elif value == "job" %}Graduate and entry-level roles
+          {% elif value == "simulation" %}Free company-built experiences
         {% elif value == "govt-defense" %}Official notifications and portals
         {% elif value == "scholarship" %}Merit and need-based funding
         {% elif value == "hackathon" %}Competitions with hiring pipelines

@@ -7,7 +7,7 @@ from django.test import TestCase
 from PIL import Image as PILImage
 from wagtail.models import Page, Site
 
-from .models import OpportunityIndexPage, OpportunityPage
+from .models import Category, OpportunityIndexPage, OpportunityPage
 
 
 def seed_site():
@@ -85,6 +85,30 @@ class OpportunityTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Scholarship B")
         self.assertNotContains(response, "Internship A")
+
+    def test_job_category_is_available_and_filters_directory(self):
+        job = publish(
+            self.index,
+            title="Graduate Analyst",
+            category=Category.JOB,
+            organization="Acme",
+            short_description="Entry-level role",
+            apply_url="https://example.com/jobs/graduate-analyst",
+        )
+
+        response = self.client.get("/opportunities/", {"category": Category.JOB})
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, job.title)
+        self.assertNotContains(response, "Internship A")
+        self.assertIn((Category.JOB, "Job"), Category.choices)
+
+    def test_homepage_shows_job_category_tile(self):
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "/opportunities/?category=job")
+        self.assertContains(response, "Graduate and entry-level roles")
 
     def test_opportunities_directory_search_by_title(self):
         response = self.client.get("/opportunities/", {"q": "internship"})
